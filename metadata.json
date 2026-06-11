@@ -1,0 +1,6 @@
+{
+  "name": "Jumbo Palace Hotel",
+  "description": "Experience luxury, tradition and comfort in the heart of Limbe, Cameroon. Over 42 years of excellence in practice.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --primary: #6B1F2A;       /* Rich Burgundy Red (Victoria heritage) */
+  --secondary: #D4A853;     /* Warm Champagne Gold */
+  --dark: #140708;          /* Midnight Mahogany Noir */
+  --text: #332224;          /* Soft Charcoal with warm undertone */
+  --text-soft: #7A696B;     /* Muted Dusty Rose Grey */
+  --bg: #FAF7F7;            /* Smooth Cream Off-White */
+  --white: #FFFFFF;         /* Core pristine white */
+  --radius: 12px;           /* Elegant rounded borders */
+  --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --shadow: 0 4px 20px rgba(107, 31, 42, 0.05);
+  --shadow-lg: 0 12px 35px rgba(107, 31, 42, 0.09);
+  
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar customizations */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(107, 31, 42, 0.15);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Selection colors */
+::selection {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+/* Utility layout helpers */
+.text-center {
+  text-align: center;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

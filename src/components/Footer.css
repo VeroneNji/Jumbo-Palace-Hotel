@@ -1,0 +1,289 @@
+.hotel-footer {
+  background-color: #0D0506; /* Dark espresso background */
+  color: #DDD4D5;
+  padding: 100px 24px 40px;
+  position: relative;
+  overflow: hidden;
+  border-top: 1.5px solid rgba(212, 168, 83, 0.25);
+}
+
+/* Large hotel name watermark (opacity 0.04, very large) */
+.footer-watermark {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(3rem, 11vw, 9.5rem);
+  font-weight: 900;
+  color: rgba(212, 168, 83, 0.04);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+  letter-spacing: 4px;
+}
+
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1.2fr 1fr;
+  gap: 48px;
+  position: relative;
+  z-index: 2;
+}
+
+.brand-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-logo-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid var(--secondary);
+  background-color: var(--white);
+}
+
+.footer-logo-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-brand-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.5px;
+}
+
+.footer-brand-tagline {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--secondary);
+  letter-spacing: 1.5px;
+}
+
+.footer-brand-desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #BDB2B3;
+}
+
+.about-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: #BDB2B3;
+  line-height: 1.5;
+}
+
+.footer-col-icon {
+  color: var(--secondary);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.footer-col-icon-sm {
+  color: var(--secondary);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Links & general headings inside columns */
+.footer-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 24px;
+  position: relative;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.footer-heading::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 24px;
+  height: 1.5px;
+  background-color: var(--secondary);
+}
+
+.footer-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav-list a {
+  font-size: 0.86rem;
+  color: #BDB2B3;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.footer-nav-list a:hover {
+  color: var(--secondary);
+  padding-left: 6px;
+}
+
+.footer-contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.86rem;
+  color: #BDB2B3;
+  line-height: 1.5;
+}
+
+.footer-contact-list a {
+  color: #BDB2B3;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.footer-contact-list a:hover {
+  color: var(--secondary);
+}
+
+.hours-spec-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+}
+
+.hours-spec-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.spec-label {
+  font-weight: 500;
+  color: #BDB2B3;
+}
+
+.spec-val {
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+.license-tag {
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+}
+
+/* Bottom Divider Line in Gold */
+.footer-gold-divider-line {
+  max-width: 1400px;
+  margin: 50px auto 0;
+  height: 1px;
+  background-color: rgba(212, 168, 83, 0.2);
+}
+
+/* Footer Bottom Bar styles */
+.footer-bottom-bar {
+  padding-top: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.bottom-bar-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.copyright-line {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Styled Circular Social Buttons */
+.footer-circular-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.meta-social-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 168, 83, 0.2);
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.meta-social-circle:hover {
+  background-color: var(--secondary);
+  color: var(--dark);
+  border-color: var(--secondary);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(212, 168, 83, 0.25);
+}
+
+/* Responsiveness break targets */
+@media (max-width: 1024px) {
+  .footer-container {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+  }
+  .footer-watermark {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .bottom-bar-content {
+    flex-direction: column-reverse;
+    text-align: center;
+    align-items: center;
+    gap: 20px;
+  }
+}

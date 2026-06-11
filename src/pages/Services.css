@@ -1,0 +1,375 @@
+/* 1. HERO HEADER */
+.srv-hero-section {
+  position: relative;
+  height: clamp(300px, 45vh, 520px);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--dark);
+}
+
+.srv-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Reception-Area-Drinks-300x169.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.55);
+}
+
+.srv-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--dark) 0%, rgba(26, 10, 12, 0.4) 100%);
+}
+
+.srv-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--white);
+  padding: 0 24px;
+}
+
+.srv-hero-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--secondary);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.srv-hero-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 850;
+  margin-top: 10px;
+  color: var(--white);
+  line-height: 1.25;
+}
+
+.srv-hero-desc {
+  font-size: clamp(0.9rem, 1.5vw, 1.15rem);
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 10px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 2. CATALOG ROAD-BLOCKS SYSTEM */
+.srv-catalog-section {
+  padding: 100px 24px;
+  background-color: var(--bg);
+}
+
+.srv-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.srv-blocks-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.srv-row-card {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  background-color: var(--white);
+  border-radius: 20px;
+  border: 1px solid rgba(107,31,42,0.03);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  padding: 32px;
+  transition: var(--transition);
+}
+
+.srv-row-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(212, 168, 83, 0.15);
+}
+
+.reverse-row {
+  grid-template-columns: 1fr 1.1fr;
+}
+
+.reverse-row .srv-img-block {
+  order: 2;
+}
+
+.reverse-row .srv-info-block {
+  order: 1;
+}
+
+/* Image framing with subtle glows */
+.srv-img-block {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.srv-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+  display: block;
+}
+
+.srv-row-card:hover .srv-photo {
+  transform: scale(1.03);
+}
+
+/* Text detailing block */
+.srv-info-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.srv-title-icon-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.srv-icon-badge {
+  width: 64px;
+  height: 64px;
+  background-color: rgba(107, 31, 42, 0.08);
+  border: 1px solid rgba(107, 31, 42, 0.15);
+  border-radius: 50%;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(107,31,42,0.02);
+}
+
+.srv-block-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.decor-dash {
+  width: 40px;
+  height: 2px;
+  background-color: var(--secondary);
+  margin-bottom: 16px;
+}
+
+.srv-block-desc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-soft);
+  margin-bottom: 20px;
+}
+
+/* Details list bullet matrices */
+.srv-specs-mini ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.srv-specs-mini li {
+  font-size: 0.88rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* 3. ADDITIONAL PERKS - EXCURSIONS */
+.additional-perks-section {
+  padding: 100px 24px;
+  background-color: var(--white);
+  border-top: 1px solid rgba(107,31,42,0.03);
+}
+
+.srv-perks-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 2.45rem);
+  font-weight: 700;
+  color: var(--dark);
+  margin-top: 8px;
+}
+
+.srv-perks-desc {
+  font-size: 0.95rem;
+  color: var(--text-soft);
+  max-width: 600px;
+  margin: 12px auto 56px;
+  line-height: 1.6;
+}
+
+.perks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.perk-card {
+  background-color: var(--bg);
+  border-radius: var(--radius);
+  border: 1px solid rgba(107, 31, 42, 0.04);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.perk-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(212, 168, 83, 0.2);
+}
+
+.perk-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.perk-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.perk-body {
+  padding: 28px;
+}
+
+.perk-body h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.perk-body p {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+/* 4. SERVICES CTA */
+.srv-cta-banner {
+  padding: 80px 24px 100px;
+  background-color: var(--bg);
+}
+
+.srv-cta-card {
+  background: linear-gradient(135deg, var(--dark) 0%, #0D1B2A 100%);
+  border: 1px solid rgba(212, 168, 83, 0.35);
+  border-radius: 20px;
+  padding: 60px 40px;
+  color: var(--white);
+  text-align: center;
+}
+
+.srv-cta-card h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.srv-cta-card p {
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 500px;
+  margin: 0 auto 32px;
+}
+
+.srv-cta-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.gold-act-btn {
+  background-color: var(--secondary);
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: var(--radius);
+  border: 1px solid var(--secondary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.gold-act-btn:hover {
+  background-color: transparent;
+  color: var(--secondary);
+  border-color: var(--secondary);
+}
+
+.wa-act-btn {
+  background-color: #25D366;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: var(--radius);
+  border: 1px solid #25D366;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.wa-act-btn:hover {
+  background-color: transparent;
+  color: #25D366;
+  border-color: #25D366;
+}
+
+/* RESPONSIVENESS MATRIX */
+@media (max-width: 1024px) {
+  .srv-row-card, .reverse-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 20px;
+  }
+  .srv-row-card .srv-img-block {
+    order: 1 !important;
+  }
+  .srv-row-card .srv-info-block {
+    order: 2 !important;
+  }
+  .perks-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .srv-catalog-section, .additional-perks-section {
+    padding: 60px 16px;
+  }
+  .srv-cta-card {
+    padding: 40px 16px;
+  }
+}
