@@ -1,46 +1,44 @@
+export type Locale = "en" | "fr";
+
+/** A string available in both site languages. */
+export interface Localized {
+  en: string;
+  fr: string;
+}
+
 export interface Room {
   id: string;
-  title: string;
-  type: string;
-  price: number; // XAF
-  description: string;
-  features: string[];
+  name: Localized;
+  description: Localized;
+  capacity: Localized;
+  /** Nightly rate in XAF. */
+  price: number;
+  features: Localized[];
   mainImage: string;
   images: string[];
 }
 
-export interface Review {
-  id: string;
-  name: string;
-  text: string;
-  rating: number;
-  country: string;
-  date: string;
-  badge?: string;
-}
-
 export interface Service {
   id: string;
-  title: string;
+  /** lucide-react icon name */
   icon: string;
-  description: string;
+  title: Localized;
+  description: Localized;
   image: string;
+  /** Opening hours, shown when provided. */
+  hours?: Localized;
 }
 
-export interface FAQItem {
+export interface GalleryItem {
+  url: string;
+  category: "rooms" | "exterior" | "snack-bar";
+  caption: Localized;
+  /** object-position hint so the same photo can be framed differently. */
+  position?: string;
+}
+
+export interface FaqItem {
   id: string;
-  question: string;
-  answer: string;
-  category: "booking" | "rooms" | "facilities" | "location" | "payments" | "services";
-}
-
-export interface BookingData {
-  fullName: string;
-  phone: string;
-  email: string;
-  checkIn: string;
-  checkOut: string;
-  roomType: string;
-  guests: number;
-  specialRequests: string;
+  question: Localized;
+  answer: Localized;
 }

@@ -1,121 +1,86 @@
-import React from "react";
-import { PageTransition } from "../components/PageTransition";
-import { RoomCarousel } from "../components/RoomCarousel";
+import { Check } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageContext";
 import { useBooking } from "../context/BookingContext";
-import { roomsData, hotelInfo } from "../data/hotelData";
-import { Coffee, Shield, Check, Star } from "lucide-react";
-import { CinematicHeader } from "../components/CinematicHeader";
-import "./Rooms.css";
+import { PageHead } from "../components/PageHead";
+import { roomsData, policies } from "../config/hotel";
+import { formatXAF } from "../lib/forms";
 
-export const Rooms: React.FC = () => {
+export function Rooms() {
+  const { t, pick } = useLanguage();
   const { openBookingModal } = useBooking();
 
   return (
-    <PageTransition>
-      {/* 1. CINEMATIC BANNER */}
-      <CinematicHeader
-        title="Suites & Rooms"
-        backgroundImage="/images/IMG-20240822-WA0056-7.webp"
-        breadcrumbs={[
-          { label: "Home", path: "/" },
-          { label: "Our Suites" }
-        ]}
-      />
+    <>
+      <PageHead title={t.rooms.title} intro={t.rooms.intro} />
 
-      {/* 2. DIRECT VALUE PLEDGE */}
-      <section className="rooms-value-pledge">
-        <div className="rooms-container">
-          <div className="pledge-bar">
-            <div className="pledge-unit">
-              <span className="pledge-icon">⭐</span>
-              <p>Best price guaranteed when booking directly on our desk.</p>
-            </div>
-            <div className="pledge-unit">
-              <span className="pledge-icon">⚡</span>
-              <p>Power active 24/7 with our automatic Backup standby generator.</p>
-            </div>
-            <div className="pledge-unit">
-              <span className="pledge-icon">🔒</span>
-              <p>Safe gated spacious parking fully watched by expert wardens.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <section className="section">
+        <div className="container stack">
+          <p className="notice">{t.rooms.inventoryNote}</p>
 
-      {/* 3. COOP LISTINGS WITH EMBEDDED CAROUSEL */}
-      <section className="rooms-list-section">
-        <div className="rooms-container">
-          <div className="rooms-stack">
-            {roomsData.map((room) => (
-              <div key={room.id} className="room-mega-card">
-                {/* Visual Image carousel side left */}
-                <div className="room-visual-half">
-                  <RoomCarousel images={room.images} title={room.title} />
+          {roomsData.map((room) => (
+            <article className="card" key={room.id}>
+              <div className="room-row">
+                <div className="room-row__media">
+                  <img src={room.mainImage} alt={pick(room.name)} loading="lazy" decoding="async" />
                 </div>
-
-                {/* Narrative details side right */}
-                <div className="room-meta-half">
-                  <div className="room-meta-header">
-                    <span className="room-tag-cat">{room.type}</span>
-                    <h2 className="room-heading-title">{room.title}</h2>
-                    <div className="room-gold-ribbon">
-                      XAF {room.price.toLocaleString()} <span className="p-night">/ Night</span>
-                    </div>
+                <div className="room-row__body">
+                  <h2>{pick(room.name)}</h2>
+                  <div className="meta-row">
+                    <span className="pill">{pick(room.capacity)}</span>
+                    <span className="price">
+                      {formatXAF(room.price)} <small>{t.rooms.perNight}</small>
+                    </span>
                   </div>
+                  <p style={{ color: "var(--ink-soft)" }}>{pick(room.description)}</p>
 
-                  <p className="room-narrative-desc">{room.description}</p>
+                  <h3 className="eyebrow" style={{ marginBottom: "0.5rem" }}>
+                    {t.rooms.included}
+                  </h3>
+                  <ul className="features">
+                    {room.features.map((feature, index) => (
+                      <li key={index}>
+                        <Check size={16} aria-hidden="true" />
+                        {pick(feature)}
+                      </li>
+                    ))}
+                  </ul>
 
-                  <div className="room-amenity-checklist">
-                    <h4 className="checklist-banner">Included Amenities & Services</h4>
-                    <div className="checklist-grid">
-                      {room.features.map((feat, index) => (
-                        <div key={index} className="checklist-item">
-                          <Check size={14} className="check-mark-icon" />
-                          <span>{feat}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                  <p style={{ marginTop: "1rem", marginBottom: 0, color: "var(--ink-soft)", fontSize: "0.9rem" }}>
+                    {pick(policies.checkIn)} · {pick(policies.checkOut)}
+                  </p>
 
-                  <div className="room-meta-actions">
-                    <button className="book-room-btn" onClick={() => openBookingModal(room.id)}>
-                      Reserve This Suite
+                  <div className="actions-row">
+                    <button type="button" className="btn btn--primary" onClick={() => openBookingModal(room.id)}>
+                      {t.rooms.requestRoom}
                     </button>
-                    <a
-                      href={`${hotelInfo.whatsappUrl}&text=Hello%20Jumbo%20Palace%20Hotel,%20I%20would%20like%20to%20enquire%20about%20the%20${encodeURIComponent(room.title)}.`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="room-whatsapp-cta"
-                    >
-                      Enquire via WhatsApp
-                    </a>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* 4. HOSPITALITY PLEDGES */}
-      <section className="rooms-hotel-policies">
-        <div className="rooms-container">
-          <div className="policies-grid">
-            <div className="policy-box">
-              <h3>Check-In Guidelines</h3>
-              <p>Our standard check-in is starting at 12:00 PM, and checkout is scheduled for 12:00 PM. Late checkouts or early checking adjustments can be safely accommodated by alerting our front reception desk.</p>
-            </div>
-            <div className="policy-box">
-              <h3>Extra Beds & Children</h3>
-              <p>Kids staying under 10 stay absolutely free with existing setups. Extra foldout beds can be pre-arranged for minor surcharges inside our wide Executive Suites category.</p>
-            </div>
-            <div className="policy-box">
-              <h3>Secure Reservation Guarantee</h3>
-              <p>All online requests are preliminary processed. To secure physical assignments, our concierge reps will connect with you via call or WhatsApp message to confirm the dates.</p>
-            </div>
+      <section className="section section--tint">
+        <div className="container">
+          <div className="grid grid--2">
+            <article className="card">
+              <div className="card__body">
+                <h3 className="card__title">{t.rooms.policiesHeading}</h3>
+                <p style={{ margin: 0, color: "var(--ink-soft)" }}>
+                  {pick(policies.checkIn)} · {pick(policies.checkOut)}
+                </p>
+              </div>
+            </article>
+            <article className="card">
+              <div className="card__body">
+                <h3 className="card__title">{pick(policies.extraBedsHeading)}</h3>
+                <p style={{ margin: 0, color: "var(--ink-soft)" }}>{pick(policies.extraBeds)}</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
-    </PageTransition>
+    </>
   );
-};
+}
