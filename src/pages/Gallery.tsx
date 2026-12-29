@@ -1,109 +1,67 @@
-import React, { useState, useMemo } from "react";
-import { PageTransition } from "../components/PageTransition";
-import { Lightbox } from "../components/Lightbox";
-import { galleryData } from "../data/hotelData";
-import { ArrowUpRight } from "lucide-react";
-import { CinematicHeader } from "../components/CinematicHeader";
-import "./Gallery.css";
+import { useState } from "react";
+import { useLanguage } from "../i18n/LanguageContext";
+import { PageHead } from "../components/PageHead";
+import { GalleryLightbox } from "../components/GalleryLightbox";
+import { galleryData } from "../config/hotel";
 
-export const Gallery: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<string>("all");
-  const [isLbOpen, setIsLbOpen] = useState(false);
-  const [lbIndex, setLbIndex] = useState(0);
+type FilterId = "all" | "rooms" | "exterior" | "snack-bar";
 
-  const categories = [
-    { value: "all", label: "All Photos" },
-    { value: "rooms", label: "Executive Rooms" },
-    { value: "snack-bar", label: "Snack Bar & cafe" },
-    { value: "exterior", label: "Exterior & Generator" }
-  ];
+const FILTERS: FilterId[] = ["all", "rooms", "exterior", "snack-bar"];
 
-  // Memoized filter calculation
-  const filteredImages = useMemo(() => {
-    if (activeCategory === "all") return galleryData;
-    return galleryData.filter((img) => img.category === activeCategory);
-  }, [activeCategory]);
+export function Gallery() {
+  const { t, pick } = useLanguage();
+  const [filter, setFilter] = useState<FilterId>("all");
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const handleOpenLightbox = (index: number) => {
-    setLbIndex(index);
-    setIsLbOpen(true);
-  };
-
-  const handlePrev = () => {
-    setLbIndex((prev) => (prev === 0 ? filteredImages.length - 1 : prev - 1));
-  };
-
-  const handleNext = () => {
-    setLbIndex((prev) => (prev === filteredImages.length - 1 ? 0 : prev + 1));
-  };
+  const items = filter === "all" ? galleryData : galleryData.filter((photo) => photo.category === filter);
 
   return (
-    <PageTransition>
-      {/* 1. CINEMATIC BANNER */}
-      <CinematicHeader
-        title="Visual Portfolio"
-        backgroundImage="/images/IMG-20240822-WA0067.webp"
-        breadcrumbs={[
-          { label: "Home", path: "/" },
-          { label: "Visual Portfolio" }
-        ]}
-      />
+    <>
+      <PageHead title={t.gallery.title} intro={t.gallery.intro} />
 
-      {/* 2. CATEGORY FILTERS ROW */}
-      <section className="gal-portfolio-section">
-        <div className="gal-container">
-          <div className="gal-filters-wrap">
-            {categories.map((cat) => (
+      <section className="section">
+        <div className="container">
+          <div className="filters">
+            {FILTERS.map((id) => (
               <button
-                key={cat.value}
-                className={`gal-filter-btn ${activeCategory === cat.value ? "active" : ""}`}
-                onClick={() => setActiveCategory(cat.value)}
+                key={id}
+                type="button"
+                className="filter-btn"
+                aria-pressed={filter === id}
+                onClick={() => {
+                  setFilter(id);
+                  setOpenIndex(null);
+                }}
               >
-                {cat.label}
+                {t.gallery[id]}
               </button>
             ))}
           </div>
 
-          {/* 3. MASONRY PORTFOLIO GRID */}
-          <div className="gal-grid-frame">
-            {filteredImages.map((img, index) => (
-              <div
-                key={img.url}
-                className="gal-grid-card"
-                onClick={() => handleOpenLightbox(index)}
+          <div className="gallery-grid">
+            {items.map((photo, index) => (
+              <button
+                key={photo.url + index}
+                type="button"
+                className="gallery-item"
+                onClick={() => setOpenIndex(index)}
               >
-                <div className="gal-card-thumbnail">
-                  <img
-                    src={img.url}
-                    alt={img.caption || "Jumbo Palace Hotel Portfolio View"}
-                    loading="lazy"
-                    className="gal-photo"
-                  />
-                  <div className="gal-card-overlay">
-                    <div className="overlay-plus-btn">
-                      <ArrowUpRight size={18} />
-                    </div>
-                    <div className="overlay-caption-text">
-                      <p className="gal-overlay-cat">{img.category}</p>
-                      <h4 className="gal-overlay-title">{img.caption}</h4>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                <img src={photo.url} alt={pick(photo.caption)} loading="lazy" decoding="async" />
+                <span className="gallery-item__caption">{pick(photo.caption)}</span>
+              </button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. LIGHTBOX ELEMENT INTEGRATION */}
-      <Lightbox
-        isOpen={isLbOpen}
-        images={filteredImages}
-        currentIndex={lbIndex}
-        onClose={() => setIsLbOpen(false)}
-        onPrev={handlePrev}
-        onNext={handleNext}
-      />
-    </PageTransition>
+      {openIndex !== null && (
+        <GalleryLightbox
+          items={items}
+          index={openIndex}
+          onClose={() => setOpenIndex(null)}
+          onIndexChange={setOpenIndex}
+        />
+      )}
+    </>
   );
-};
+}

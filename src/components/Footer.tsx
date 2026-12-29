@@ -1,138 +1,89 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import { hotelInfo } from "../data/hotelData";
-import { Phone, Mail, MapPin, Clock, Facebook, MessageSquare, Shield } from "lucide-react";
-import "./Footer.css";
+import { MapPin } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageContext";
+import { CONTACT, MAPS_URL } from "../config/site";
+import { hotel } from "../config/hotel";
 
-export const Footer: React.FC = () => {
+const PAGES: { to: string; key: "home" | "rooms" | "services" | "gallery" | "about" | "reviews" | "faq" | "contact" }[] = [
+  { to: "/", key: "home" },
+  { to: "/rooms", key: "rooms" },
+  { to: "/services", key: "services" },
+  { to: "/gallery", key: "gallery" },
+  { to: "/about", key: "about" },
+  { to: "/reviews", key: "reviews" },
+  { to: "/faq", key: "faq" },
+  { to: "/contact", key: "contact" },
+];
+
+export function Footer() {
+  const { t } = useLanguage();
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="hotel-footer">
-      {/* 1. Large Hotel Name background watermark (opacity 0.04) */}
-      <div className="footer-watermark">
-        JUMBO PALACE HOTEL
-      </div>
-
-      <div className="footer-container">
-        {/* Column 1: Logo & About Block */}
-        <div className="footer-column brand-column">
-          <div className="footer-logo">
-            <span className="footer-logo-img" aria-label="Jumbo Palace">JP</span>
-            <div className="footer-logo-meta">
-              <span className="footer-brand-title">Jumbo Palace</span>
-              <span className="footer-brand-tagline">Excellence in Practice</span>
-            </div>
-          </div>
-          <p className="footer-brand-desc">
-            For over four decades, Jumbo Palace Hotel has remained one of the most trusted and legendary accommodations in Limbe, catering warm hospitality and executive comfort since 1984.
-          </p>
-          <div className="about-address">
-            <MapPin size={18} className="footer-col-icon" />
-            <span>{hotelInfo.address}</span>
-          </div>
+    <footer className="site-foot">
+      <div className="container site-foot__grid">
+        <div>
+          <span className="site-foot__brand">
+            <span className="site-foot__mark" aria-hidden="true">
+              JP
+            </span>
+            <strong>{hotel.name}</strong>
+          </span>
+          <p style={{ maxWidth: "26rem" }}>{hotel.addressFull}</p>
+          <a
+            href={MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
+          >
+            <MapPin size={16} aria-hidden="true" />
+            {t.cta.directions}
+          </a>
         </div>
 
-        {/* Column 2: Quick Navigation Links */}
-        <div className="footer-column links-column">
-          <h4 className="footer-heading">Explore Info</h4>
-          <ul className="footer-nav-list">
-            <li><Link to="/">Home Dashboard</Link></li>
-            <li><Link to="/rooms">Suites & Rooms</Link></li>
-            <li><Link to="/services">Services & Amenities</Link></li>
-            <li><Link to="/about">About Our Legacy</Link></li>
-            <li><Link to="/gallery">Visual Portfolio</Link></li>
-            <li><Link to="/reviews">Guest Testimonials</Link></li>
-            <li><Link to="/faq">Help & FAQ</Link></li>
-            <li><Link to="/contact">Reach Out Form</Link></li>
+        <div>
+          <h3>{t.footer.siteHeading}</h3>
+          <ul>
+            {PAGES.map((page) => (
+              <li key={page.to}>
+                <Link to={page.to}>{t.nav[page.key]}</Link>
+              </li>
+            ))}
           </ul>
         </div>
 
-        {/* Column 3: Contact Channels */}
-        <div className="footer-column contact-column">
-          <h4 className="footer-heading">Connect Now</h4>
-          <ul className="footer-contact-list">
+        <div>
+          <h3>{t.footer.contactHeading}</h3>
+          <ul>
             <li>
-              <Phone size={16} className="footer-col-icon-sm" />
-              <div>
-                <a href={`tel:${hotelInfo.phoneNumbers[0]}`}>{hotelInfo.phoneNumbers[0]}</a>
-                <br />
-                <a href={`tel:${hotelInfo.phoneNumbers[1]}`}>{hotelInfo.phoneNumbers[1]}</a>
-              </div>
+              <a href={CONTACT.phonePrimaryHref}>{CONTACT.phonePrimary}</a>
             </li>
-            <li className="email-row">
-              <Mail size={16} className="footer-col-icon-sm" />
-              <a href={`mailto:${hotelInfo.email}`}>{hotelInfo.email}</a>
+            <li>
+              <a href={CONTACT.phoneSecondaryHref}>{CONTACT.phoneSecondary}</a>
             </li>
-            <li className="location-row">
-              <MapPin size={16} className="footer-col-icon-sm" />
-              <span>Adamu Street, New Town, Limbe</span>
+            <li>
+              <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer">
+                {t.cta.whatsapp}
+              </a>
+            </li>
+            <li>
+              <a href={CONTACT.emailHref}>{CONTACT.email}</a>
+            </li>
+            <li>
+              <a href={CONTACT.facebookUrl} target="_blank" rel="noopener noreferrer">
+                Facebook
+              </a>
             </li>
           </ul>
-        </div>
-
-        {/* Column 4: Operational Hours */}
-        <div className="footer-column hours-column">
-          <h4 className="footer-heading">Our Services Schedule</h4>
-          <ul className="hours-spec-list">
-            <li>
-              <span className="spec-label">Reception:</span>
-              <span className="spec-val">Open 24/7 Hours</span>
-            </li>
-            <li>
-              <span className="spec-label">Restaurant:</span>
-              <span className="spec-val">7:00 AM – 10:00 PM</span>
-            </li>
-            <li>
-              <span className="spec-label">Snack Bar:</span>
-              <span className="spec-val">10:00 AM – Midnight</span>
-            </li>
-          </ul>
-          <div className="license-tag flex items-center gap-2 mt-4 text-[#D4A853]">
-            <Shield size={16} />
-            <span>Pioneering Cameroonian Hospitality</span>
-          </div>
         </div>
       </div>
 
-      {/* 2. Bottom Divider Line in Gold */}
-      <div className="footer-gold-divider-line"></div>
-
-      {/* 3. Footer Bottom Block */}
-      <div className="footer-bottom-bar">
-        <div className="bottom-bar-content">
-          <p className="copyright-line">
-            © {new Date().getFullYear()} Jumbo Palace Hotel. Excellence in Practice. All Rights Reserved.
-          </p>
-          
-          {/* Social Icons Right as Styled Circular Buttons */}
-          <div className="footer-circular-socials">
-            <a
-              href={hotelInfo.facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="meta-social-circle"
-              aria-label="Facebook"
-            >
-              <Facebook size={18} />
-            </a>
-            <a
-              href={hotelInfo.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="meta-social-circle"
-              aria-label="WhatsApp"
-            >
-              <MessageSquare size={18} />
-            </a>
-            <a
-              href={`mailto:${hotelInfo.email}`}
-              className="meta-social-circle"
-              aria-label="Email support"
-            >
-              <Mail size={18} />
-            </a>
-          </div>
-        </div>
+      <div className="container site-foot__bottom">
+        <span>
+          © {year} {hotel.name}. {t.footer.rights}
+        </span>
+        <Link to="/privacy">{t.footer.privacy}</Link>
       </div>
     </footer>
   );
-};
+}

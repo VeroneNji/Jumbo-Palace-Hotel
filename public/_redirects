@@ -1,1 +1,4 @@
-/*    /index.html   200
+# Pages are prerendered to static HTML at build time (see scripts/prerender.mjs).
+# Netlify serves the matching file for each route and /404.html for unknown paths.
+# There is deliberately no SPA catch-all rule: it would shadow the prerendered pages
+# and turn real 404s into 200 responses.

@@ -1,20 +1,51 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Jumbo Palace Hotel — website
 
-# Run and deploy your AI Studio app
+Marketing site for Jumbo Palace Hotel, Adamu Street, New Town, Limbe, South West Region, Cameroon.
 
-This contains everything you need to run your app locally.
+Built with React 19, TypeScript, Vite and React Router. Deployed on Netlify.
 
-View your app in AI Studio: https://ai.studio/apps/00658411-9672-4791-9627-7c3827e4c890
+## Local development
 
-## Run Locally
+```bash
+npm install
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+## Build
 
+```bash
+npm run build
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The build has three steps:
+
+1. `vite build` — client bundle into `dist/`.
+2. `vite build --ssr src/entry-server.tsx --outDir dist-ssr` — server bundle used for prerendering.
+3. `node scripts/prerender.mjs` — writes a static HTML file for every public route into `dist/`, plus `dist/404.html` and `dist/sitemap.xml`.
+
+Prerendering means crawlers and no-JS visitors get full page content, and Netlify can return real 404s.
+
+## Type check
+
+```bash
+npm run lint
+```
+
+## Where things live
+
+- `src/config/site.ts` — site URL, contact details, preview gate.
+- `src/config/hotel.ts` — rooms, facilities, gallery and FAQ content (English + French).
+- `src/config/seo.ts` — per-route titles/descriptions and the prerender route list.
+- `src/i18n/` — language context and the English/French dictionary.
+- `src/pages/` — one component per route.
+- `public/images/` — the hotel photos used across the site.
+- `scripts/prerender.mjs` — build-time prerendering.
+- `public/_redirects` — intentionally contains no SPA catch-all, so prerendered pages and 404s work.
+
+## Editing content
+
+All copy that changes per hotel belongs in `src/config/*` and `src/i18n/dictionary.ts`. Both languages live side by side, and TypeScript fails the build if one is missing a key.
+
+## Language
+
+The site is bilingual (English / French). The language toggle stores the choice in `localStorage` under `jph-locale`. Prerendered HTML is always English; the saved language is applied after mount.

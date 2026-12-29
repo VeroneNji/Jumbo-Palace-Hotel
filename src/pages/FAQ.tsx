@@ -1,59 +1,34 @@
-import React from "react";
-import { PageTransition } from "../components/PageTransition";
+import { useLanguage } from "../i18n/LanguageContext";
+import { PageHead } from "../components/PageHead";
 import { FAQAccordion } from "../components/FAQAccordion";
-import { faqsData, hotelInfo } from "../data/hotelData";
-import { MessageSquare, PhoneCall } from "lucide-react";
-import { CinematicHeader } from "../components/CinematicHeader";
-import "./FAQ.css";
+import { faqsData } from "../config/hotel";
+import { CONTACT } from "../config/site";
 
-export const FAQ: React.FC = () => {
+export function FAQ() {
+  const { t } = useLanguage();
+
   return (
-    <PageTransition>
-      {/* 1. CINEMATIC BANNER */}
-      <CinematicHeader
-        title="Frequently Asked Questions"
-        backgroundImage="/images/IMG-20240822-WA0067.webp"
-        breadcrumbs={[
-          { label: "Home", path: "/" },
-          { label: "Help & FAQ" }
-        ]}
-      />
+    <>
+      <PageHead title={t.faq.title} intro={t.faq.intro} />
 
-      {/* 2. DYNAMIC ACCORDION WRAPPER */}
-      <section className="faq-questions-section">
-        <div className="faq-container">
-          <FAQAccordion faqs={faqsData} />
-        </div>
-      </section>
+      <section className="section">
+        <div className="container">
+          <FAQAccordion items={faqsData} />
 
-      {/* 3. CONVERSIONS DIRECT ASSIST SUPPORT */}
-      <section className="faq-support-panel">
-        <div className="faq-container">
-          <div className="support-dual-grid">
-            {/* Left assist card */}
-            <div className="support-card">
-              <div className="support-icon-circle"><PhoneCall size={24} /></div>
-              <h3>Speak with Concierge</h3>
-              <p>Prefer voice over text? Call our reception desk directly for instant booking quotes or services checks.</p>
-              <div className="support-tels">
-                <a href={`tel:${hotelInfo.phoneNumbers[0]}`}>{hotelInfo.phoneNumbers[0]}</a>
-                <span className="sep-line">|</span>
-                <a href={`tel:${hotelInfo.phoneNumbers[1]}`}>{hotelInfo.phoneNumbers[1]}</a>
-              </div>
-            </div>
-
-            {/* Right assist card */}
-            <div className="support-card green-support">
-              <div className="support-icon-circle"><MessageSquare size={24} /></div>
-              <h3>Direct WhatsApp Chat</h3>
-              <p>Connect with our host team in seconds. Ideal for early mornings bookings or late adjustments coordinate.</p>
-              <a href={hotelInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" className="support-wa-link">
-                💬 Message Jumbo Palace Desk
+          <div className="empty">
+            <h2>{t.faq.moreHeading}</h2>
+            <p className="lede">{t.faq.moreBody}</p>
+            <div className="actions-row" style={{ justifyContent: "center" }}>
+              <a className="btn btn--primary" href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer">
+                {t.cta.whatsapp}
+              </a>
+              <a className="btn btn--outline" href={CONTACT.phonePrimaryHref}>
+                {t.cta.call} {CONTACT.phonePrimary}
               </a>
             </div>
           </div>
         </div>
       </section>
-    </PageTransition>
+    </>
   );
-};
+}

@@ -1,151 +1,113 @@
-import React, { useState, useEffect, useRef } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageContext";
 import { useBooking } from "../context/BookingContext";
-import { Menu, X, Phone } from "lucide-react";
-import { hotelInfo } from "../data/hotelData";
-import "./Navbar.css";
+import { CONTACT } from "../config/site";
+import { hotel } from "../config/hotel";
 
-export const Navbar: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const location = useLocation();
+const NAV_ITEMS = [
+  { to: "/rooms", key: "rooms" },
+  { to: "/services", key: "services" },
+  { to: "/gallery", key: "gallery" },
+  { to: "/about", key: "about" },
+  { to: "/faq", key: "faq" },
+  { to: "/contact", key: "contact" },
+] as const;
+
+export function Navbar() {
+  const { t, locale, setLocale } = useLanguage();
   const { openBookingModal } = useBooking();
-  const menuRef = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
 
-  const isHome = location.pathname === "/";
+  // Close the mobile panel after any navigation.
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      // Background shift logic
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-
-      // Scroll progress tracking
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalScroll > 0) {
-        setScrollProgress((window.scrollY / totalScroll) * 100);
-      } else {
-        setScrollProgress(0);
-      }
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
     };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Close menu when route changes
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
-
-  // Click outside menu listener
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (isOpen && menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isOpen]);
-
-  const toggleMenu = () => setIsOpen(!isOpen);
-
-  // Nav dynamic classes
-  const navClass = `navbar ${isScrolled || !isHome ? "navbar-solid" : "navbar-transparent"}`;
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <>
-      {/* Dynamic indicator bar showing real page scroll progress */}
-      <div className="scroll-progress-indicator" style={{ width: `${scrollProgress}%` }}></div>
+    <header className="site-head">
+      <div className="container site-head__inner">
+        <Link className="brand" to="/" aria-label={`${hotel.name} — ${t.nav.home}`}>
+          <span className="brand__mark" aria-hidden="true">
+            JP
+          </span>
+          <span>
+            <span className="brand__name">{hotel.name}</span>
+            <span className="brand__sub">{t.home.kicker}</span>
+          </span>
+        </Link>
 
-      {/* Upper Brand Info Strip */}
-      <div className="nav-top-strip">
-        <div className="strip-container">
-          <div className="hours-block">
-            <a href={`tel:${hotelInfo.phoneNumbers[0]}`} className="strip-link">📞 {hotelInfo.phoneNumbers[0]}</a>
-            <span className="strip-dot">•</span>
-            <a href="mailto:info@jumbopalace.com" className="strip-link">✉️ {hotelInfo.email}</a>
+        <nav className="nav" aria-label={t.nav.menu}>
+          <ul className="nav__list">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.to}>
+                <NavLink className="nav__link" to={item.to}>
+                  {t.nav[item.key]}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="head-actions">
+          <div className="lang" role="group" aria-label={t.nav.language}>
+            <button type="button" onClick={() => setLocale("en")} aria-pressed={locale === "en"}>
+              EN
+            </button>
+            <button type="button" onClick={() => setLocale("fr")} aria-pressed={locale === "fr"}>
+              FR
+            </button>
           </div>
-          <div className="socials-block">
-            <a href={hotelInfo.facebookUrl} target="_blank" rel="noopener noreferrer" className="strip-link">Facebook Page</a>
-            <span className="strip-dot">•</span>
-            <button onClick={() => openBookingModal()} className="strip-text-btn">Book Now</button>
-          </div>
+
+          <button
+            type="button"
+            className="btn btn--primary head-book"
+            onClick={() => openBookingModal()}
+          >
+            {t.cta.book}
+          </button>
+
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+            <span className="visually-hidden">{open ? t.nav.close : t.nav.menu}</span>
+          </button>
         </div>
       </div>
 
-      <header className={navClass}>
-        <div className="nav-container">
-          {/* Logo Brand left */}
-          <NavLink to="/" className="nav-logo">
-            <div className="logo-img-wrapper">
-              <span className="logo-mark" aria-label="Jumbo Palace">JP</span>
-            </div>
-            <div className="logo-text-block">
-              <span className="hotel-title">JUMBO PALACE</span>
-              <span className="hotel-tagline">Excellence in Practice</span>
-            </div>
-          </NavLink>
-
-          {/* Navigation Links Center */}
-          <nav className="desktop-links">
-            <NavLink to="/" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>Home</NavLink>
-            <NavLink to="/rooms" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>Rooms</NavLink>
-            <NavLink to="/services" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>Services</NavLink>
-            <NavLink to="/about" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>About</NavLink>
-            <NavLink to="/gallery" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>Gallery</NavLink>
-            <NavLink to="/reviews" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>Reviews</NavLink>
-            <NavLink to="/faq" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>FAQ</NavLink>
-            <NavLink to="/contact" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>Contact</NavLink>
-          </nav>
-
-          {/* CTA Right */}
-          <div className="nav-right-block">
-            <button className="book-btn" id="nav-book-now-trigger" onClick={() => openBookingModal()}>
-              Book Now
-            </button>
-            <button className="hamburger-btn" onClick={toggleMenu} aria-label="Toggle menu">
-              <div className={`hamburger-custom-icon ${isOpen ? "open" : ""}`}>
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-            </button>
-          </div>
+      {open && (
+        <div className="mobile-nav" id="mobile-nav">
+          <ul>
+            {NAV_ITEMS.map((item) => (
+              <li key={item.to}>
+                <NavLink to={item.to}>{t.nav[item.key]}</NavLink>
+              </li>
+            ))}
+            <li>
+              <NavLink to="/reviews">{t.nav.reviews}</NavLink>
+            </li>
+            <li>
+              <a href={CONTACT.phonePrimaryHref}>
+                {t.cta.call} · {CONTACT.phonePrimary}
+              </a>
+            </li>
+          </ul>
         </div>
-
-        {/* Mobile Navigation Dropdown Overlay menu */}
-        {isOpen && (
-          <div className="mobile-dropdown-menu" ref={menuRef}>
-            <div className="mobile-links">
-              <NavLink to="/" className={({ isActive }) => (isActive ? "m-link active" : "m-link")} onClick={() => setIsOpen(false)}>Home</NavLink>
-              <NavLink to="/rooms" className={({ isActive }) => (isActive ? "m-link active" : "m-link")} onClick={() => setIsOpen(false)}>Rooms</NavLink>
-              <NavLink to="/services" className={({ isActive }) => (isActive ? "m-link active" : "m-link")} onClick={() => setIsOpen(false)}>Services</NavLink>
-              <NavLink to="/about" className={({ isActive }) => (isActive ? "m-link active" : "m-link")} onClick={() => setIsOpen(false)}>About Us</NavLink>
-              <NavLink to="/gallery" className={({ isActive }) => (isActive ? "m-link active" : "m-link")} onClick={() => setIsOpen(false)}>Gallery</NavLink>
-              <NavLink to="/reviews" className={({ isActive }) => (isActive ? "m-link active" : "m-link")} onClick={() => setIsOpen(false)}>Reviews</NavLink>
-              <NavLink to="/faq" className={({ isActive }) => (isActive ? "m-link active" : "m-link")} onClick={() => setIsOpen(false)}>FAQ</NavLink>
-              <NavLink to="/contact" className={({ isActive }) => (isActive ? "m-link active" : "m-link")} onClick={() => setIsOpen(false)}>Contact</NavLink>
-              <div className="m-cta-holder">
-                <button
-                  className="book-btn mob-book"
-                  onClick={() => {
-                    setIsOpen(false);
-                    openBookingModal();
-                  }}
-                >
-                  Book Now
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </header>
-    </>
+      )}
+    </header>
   );
-};
+}
