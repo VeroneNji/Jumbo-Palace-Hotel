@@ -11,7 +11,7 @@ export interface Room {
   name: Localized;
   description: Localized;
   capacity: Localized;
-  /** Nightly rate in XAF. Unconfirmed - render behind PREVIEW_SHOW_UNCONFIRMED. */
+  /** Nightly rate in XAF. */
   price: number;
   features: Localized[];
   mainImage: string;
@@ -25,7 +25,7 @@ export interface Service {
   title: Localized;
   description: Localized;
   image: string;
-  /** Opening hours, shown only when provided. Unconfirmed. */
+  /** Opening hours, shown when provided. */
   hours?: Localized;
 }
 

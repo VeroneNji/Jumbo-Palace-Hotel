@@ -27,8 +27,10 @@ export const en = {
     siteHeading: "Pages",
     addressHeading: "Address",
     followHeading: "Follow",
+    hoursHeading: "Opening hours",
     rights: "All rights reserved.",
     privacy: "Privacy notice",
+    poweredByPrefix: "Powered by",
   },
   home: {
     kicker: "Limbe, Cameroon",
@@ -48,23 +50,39 @@ export const en = {
     locationHeading: "Finding us",
     locationIntro:
       "The hotel sits on Adamu Street, in New Town, Limbe. Call us if you need directions.",
+    legacyHeading: "Since 1984",
+    legacyBody:
+      "Jumbo Palace Hotel has welcomed guests to Limbe since 1984. Today it offers 34 rooms, a restaurant, a snack bar and secure on-site parking.",
+    readStory: "Read our story",
+    statsHeading: "Why guests return",
+    statYearsLabel: "Years of hospitality",
+    statRoomsLabel: "Rooms",
+    statOpenValue: "24/7",
+    statOpenLabel: "Front desk",
+  },
+  nearby: {
+    heading: "What is nearby",
+    intro: "The hotel is a short walk from Limbe's best-known places.",
+    items: [
+      { title: "Victoria Botanic Gardens", detail: "About 950 m away. Founded in 1892." },
+      { title: "Black-sand beaches", detail: "About 500 m away." },
+      { title: "Limbe harbour", detail: "A short drive away." },
+      { title: "Douala International Airport", detail: "About 1 hour 15 minutes by road." },
+    ],
   },
   rooms: {
     title: "Rooms",
-    intro: "Two room types. Send a request and we will confirm what is available and the rate with you.",
+    intro:
+      "Two room types, 34 rooms in total. Send a request and we will confirm what is available and the rate with you.",
+    inventoryNote: "34 rooms in total, including 15 club rooms.",
+    policiesHeading: "Check-in & check-out",
     perNight: "per night",
     included: "In the room",
     requestRoom: "Request this room",
-    pendingNote:
-      "Rates and room details are shown on the preview only and are being confirmed.",
   },
   services: {
     title: "Facilities",
     intro: "What is available during your stay.",
-    publicNote:
-      "We are confirming our list of facilities with the hotel. Call or message us and we will tell you what is available.",
-    pendingNote:
-      "Opening hours and facilities are shown on the preview only and are being confirmed.",
   },
   gallery: {
     title: "Photos",
@@ -80,12 +98,61 @@ export const en = {
   about: {
     title: "About",
     intro: "A short introduction to the hotel.",
-    body1:
-      "Jumbo Palace Hotel is on Adamu Street in New Town, Limbe, in Cameroon's South West Region. It is a place to stay for visitors to Limbe and for people passing through the South West.",
-    body2:
-      "Our team can help with luggage and with any questions about the town.",
-    bodyFacilities:
-      "The hotel has rooms, a restaurant and a snack bar, with parking on the grounds.",
+    historyHeading: "Our history",
+    historyP1:
+      "Jumbo Palace Hotel is one of the oldest hotels in Limbe. It was established in 1984 and has welcomed dignitaries, business travellers and visitors ever since.",
+    historyP2:
+      "The hotel is on Adamu Street in New Town, close to Limbe's coastal beaches and the historic Victoria Botanic Gardens. It has since been expanded with modern rooms.",
+    historyP3:
+      "Through the years it has kept its reputation for a warm, welcoming stay: a true home away from home.",
+    milestonesHeading: "Milestones",
+    milestonesIntro: "Highlights from our founding to today.",
+    milestones: [
+      {
+        year: "1984",
+        title: "The hotel opens",
+        body: "Jumbo Palace Hotel is founded on Adamu Street in New Town, Limbe.",
+      },
+      {
+        year: "2005",
+        title: "Dining and lounges",
+        body: "The restaurant and snack bar are upgraded as the hotel passes twenty years of service.",
+      },
+      {
+        year: "2025",
+        title: "Room expansion",
+        body: "An upgrade adds new rooms, bringing the hotel to 34 rooms, with standby generators and modern airflow.",
+      },
+      {
+        year: "2026",
+        title: "Today",
+        body: "We welcome guests with modern amenities, a staffed front desk and easy booking by phone or WhatsApp.",
+      },
+    ],
+    missionHeading: "Our mission",
+    mission:
+      "To offer dependable hospitality with professional consistency: a secure, comfortable and welcoming stay for everyone who visits Limbe.",
+    visionHeading: "Our vision",
+    vision:
+      "To remain a reliable, long-established and high-quality hotel in Cameroon's South West Region, combining modern comfort with traditional warmth.",
+    philosophyHeading: "Our philosophy",
+    philosophy:
+      "\u201cExcellence in Practice.\u201d We treat hospitality as a calling. Good service starts with a warm welcome, depends on reliable logistics such as 24/7 standby electricity, and ends with happy guests.",
+    valuesHeading: "Our values",
+    values: [
+      {
+        title: "Security",
+        body: "Our gated compound and security staff are active 24/7 to protect your peace of mind.",
+      },
+      {
+        title: "Reliability",
+        body: "From automatic standby generators to Wi-Fi, the essentials keep working through a power cut.",
+      },
+      {
+        title: "Local roots",
+        body: "We are proudly Cameroonian, and we connect guests with local food, tours and the real Limbe.",
+      },
+    ],
     contactHeading: "Talk to us",
     contactBody:
       "The quickest way to reach us is by phone or WhatsApp. We answer questions about rooms, directions and group stays.",
@@ -107,15 +174,20 @@ export const en = {
   contact: {
     title: "Contact",
     intro: "Send a message, call, or write to us on WhatsApp.",
+    est: "Est. 1984",
     formHeading: "Send a message",
     formNote:
       "This opens WhatsApp with your message ready to send. We do not receive anything until you press Send in WhatsApp.",
     fallbackHeading: "Prefer to call?",
     phoneHeading: "Phone",
+    phoneHint: "Calls only",
     whatsappHeading: "WhatsApp",
     emailHeading: "Email",
     addressHeading: "Address",
     hoursHeading: "Front desk",
+    directionsHeading: "Getting here",
+    directions:
+      "From the Limbe Mile 1 round-about, follow the New Town highway and turn right onto Adamu Street. The hotel is on the second block, inside a gated compound.",
   },
   booking: {
     title: "Booking request",
@@ -195,8 +267,10 @@ export const fr: typeof en = {
     siteHeading: "Pages",
     addressHeading: "Adresse",
     followHeading: "Suivez-nous",
+    hoursHeading: "Horaires",
     rights: "Tous droits réservés.",
     privacy: "Confidentialité",
+    poweredByPrefix: "Réalisé par",
   },
   home: {
     kicker: "Limbe, Cameroun",
@@ -216,24 +290,39 @@ export const fr: typeof en = {
     locationHeading: "Nous trouver",
     locationIntro:
       "L'hôtel se trouve à Adamu Street, New Town, Limbe. Appelez-nous si vous avez besoin d'indications.",
+    legacyHeading: "Depuis 1984",
+    legacyBody:
+      "Le Jumbo Palace Hotel accueille ses clients à Limbe depuis 1984. Aujourd'hui, il propose 34 chambres, un restaurant, un snack-bar et un parking sécurisé.",
+    readStory: "Lire notre histoire",
+    statsHeading: "Pourquoi nos clients reviennent",
+    statYearsLabel: "Ans d'accueil",
+    statRoomsLabel: "Chambres",
+    statOpenValue: "24/7",
+    statOpenLabel: "Réception",
+  },
+  nearby: {
+    heading: "À proximité",
+    intro: "L'hôtel est à quelques pas des lieux les plus connus de Limbe.",
+    items: [
+      { title: "Jardins botaniques de Victoria", detail: "À environ 950 m. Fondés en 1892." },
+      { title: "Plages de sable noir", detail: "À environ 500 m." },
+      { title: "Port de Limbe", detail: "À quelques minutes en voiture." },
+      { title: "Aéroport international de Douala", detail: "À environ 1 h 15 par la route." },
+    ],
   },
   rooms: {
     title: "Chambres",
     intro:
-      "Deux types de chambres. Envoyez une demande et nous confirmerons la disponibilité et le tarif.",
+      "Deux types de chambres, 34 chambres au total. Envoyez une demande et nous confirmerons la disponibilité et le tarif.",
+    inventoryNote: "34 chambres au total, dont 15 chambres club.",
+    policiesHeading: "Arrivée et départ",
     perNight: "par nuit",
     included: "Dans la chambre",
     requestRoom: "Demander cette chambre",
-    pendingNote:
-      "Les tarifs et les détails des chambres sont affichés uniquement pour l'aperçu et sont en cours de confirmation.",
   },
   services: {
     title: "Équipements",
     intro: "Ce qui est disponible pendant votre séjour.",
-    publicNote:
-      "Nous confirmons la liste de nos équipements avec l'hôtel. Appelez-nous ou écrivez-nous et nous vous dirons ce qui est disponible.",
-    pendingNote:
-      "Les horaires et les équipements sont affichés uniquement pour l'aperçu et sont en cours de confirmation.",
   },
   gallery: {
     title: "Photos",
@@ -249,12 +338,61 @@ export const fr: typeof en = {
   about: {
     title: "À propos",
     intro: "Une courte présentation de l'hôtel.",
-    body1:
-      "Jumbo Palace Hotel se trouve à Adamu Street, New Town, Limbe, dans la région du Sud-Ouest du Cameroun. C'est un lieu de séjour pour les visiteurs de Limbe et pour ceux qui traversent le Sud-Ouest.",
-    body2:
-      "Notre équipe peut vous aider avec les bagages et répondre à vos questions sur la ville.",
-    bodyFacilities:
-      "L'hôtel dispose de chambres, d'un restaurant et d'un snack-bar, avec un parking dans l'enceinte.",
+    historyHeading: "Notre histoire",
+    historyP1:
+      "Le Jumbo Palace Hotel est l'un des plus anciens hôtels de Limbe. Il a été fondé en 1984 et a accueilli depuis des personnalités, des voyageurs d'affaires et des visiteurs.",
+    historyP2:
+      "L'hôtel se trouve à Adamu Street, à New Town, près des plages côtières de Limbe et des jardins botaniques historiques de Victoria. Il a depuis été agrandi avec des chambres modernes.",
+    historyP3:
+      "Au fil des années, il a conservé sa réputation d'accueil chaleureux : un véritable home away from home.",
+    milestonesHeading: "Nos étapes",
+    milestonesIntro: "Les moments marquants, de la fondation à aujourd'hui.",
+    milestones: [
+      {
+        year: "1984",
+        title: "Ouverture de l'hôtel",
+        body: "Le Jumbo Palace Hotel est fondé à Adamu Street, à New Town, Limbe.",
+      },
+      {
+        year: "2005",
+        title: "Restaurant et salons",
+        body: "Le restaurant et le snack-bar sont rénovés alors que l'hôtel dépasse vingt ans d'activité.",
+      },
+      {
+        year: "2025",
+        title: "Extension des chambres",
+        body: "Une rénovation ajoute de nouvelles chambres et porte l'hôtel à 34 chambres, avec groupes électrogènes et ventilation moderne.",
+      },
+      {
+        year: "2026",
+        title: "Aujourd'hui",
+        body: "Nous accueillons nos clients avec des équipements modernes, une réception ouverte en continu et une réservation facile par téléphone ou WhatsApp.",
+      },
+    ],
+    missionHeading: "Notre mission",
+    mission:
+      "Offrir une hospitalité fiable et constante : un séjour sûr, confortable et chaleureux pour toutes les personnes qui visitent Limbe.",
+    visionHeading: "Notre vision",
+    vision:
+      "Rester un hôtel fiable, historique et de qualité dans la région du Sud-Ouest du Cameroun, en alliant confort moderne et chaleur traditionnelle.",
+    philosophyHeading: "Notre philosophie",
+    philosophy:
+      "\u00ab L'excellence en pratique. \u00bb Nous considérons l'hospitalité comme une vocation. Un bon service commence par un accueil chaleureux, repose sur une logistique fiable comme l'électricité de secours 24h/24, et se termine par des clients satisfaits.",
+    valuesHeading: "Nos valeurs",
+    values: [
+      {
+        title: "Sécurité",
+        body: "Notre enceinte clôturée et notre personnel de sécurité sont actifs 24h/24 pour votre tranquillité d'esprit.",
+      },
+      {
+        title: "Fiabilité",
+        body: "Des groupes électrogènes automatiques au Wi-Fi, l'essentiel continue de fonctionner pendant une coupure.",
+      },
+      {
+        title: "Racines locales",
+        body: "Nous sommes fiers d'être camerounais et faisons découvrir à nos clients la cuisine, les excursions et le vrai Limbe.",
+      },
+    ],
     contactHeading: "Nous joindre",
     contactBody:
       "Le plus simple est de nous appeler ou de nous écrire sur WhatsApp. Nous répondons aux questions sur les chambres, l'itinéraire et les séjours en groupe.",
@@ -276,15 +414,20 @@ export const fr: typeof en = {
   contact: {
     title: "Contact",
     intro: "Envoyez un message, appelez-nous ou écrivez-nous sur WhatsApp.",
+    est: "Depuis 1984",
     formHeading: "Envoyer un message",
     formNote:
       "Cela ouvre WhatsApp avec votre message prêt à envoyer. Nous ne recevons rien tant que vous n'appuyez pas sur Envoyer dans WhatsApp.",
     fallbackHeading: "Vous préférez appeler ?",
     phoneHeading: "Téléphone",
+    phoneHint: "Appels uniquement",
     whatsappHeading: "WhatsApp",
     emailHeading: "E-mail",
     addressHeading: "Adresse",
     hoursHeading: "Réception",
+    directionsHeading: "Comment venir",
+    directions:
+      "Depuis le rond-point de Limbe Mile 1, suivez la route de New Town puis tournez à droite dans Adamu Street. L'hôtel se trouve sur le deuxième pâté de maisons, dans une enceinte clôturée.",
   },
   booking: {
     title: "Demande de réservation",

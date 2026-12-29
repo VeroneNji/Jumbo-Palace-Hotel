@@ -3,18 +3,12 @@ import { useLanguage } from "../i18n/LanguageContext";
 import { PageHead } from "../components/PageHead";
 import { GalleryLightbox } from "../components/GalleryLightbox";
 import { galleryData } from "../config/hotel";
-import { PREVIEW_SHOW_UNCONFIRMED } from "../config/site";
 
 type FilterId = "all" | "rooms" | "exterior" | "snack-bar";
 
-// The snack bar is an unconfirmed facility, so its photos are preview-only.
-const PHOTOS = galleryData.filter(
-  (photo) => PREVIEW_SHOW_UNCONFIRMED || photo.category !== "snack-bar"
-);
+const PHOTOS = galleryData;
 
-const FILTERS: FilterId[] = PREVIEW_SHOW_UNCONFIRMED
-  ? ["all", "rooms", "exterior", "snack-bar"]
-  : ["all", "rooms", "exterior"];
+const FILTERS: FilterId[] = ["all", "rooms", "exterior", "snack-bar"];
 
 export function Gallery() {
   const { t, pick } = useLanguage();

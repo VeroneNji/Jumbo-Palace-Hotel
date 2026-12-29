@@ -1,10 +1,14 @@
-import { Room, Service, GalleryItem, FaqItem, Localized } from "../types";
+import { Localized, Room, Service, GalleryItem, FaqItem } from "../types";
 
 // ---------------------------------------------------------------------------
-// Confirmed facts only.
+// Confirmed facts, as supplied by the owner.
 // ---------------------------------------------------------------------------
+
 export const hotel = {
   name: "Jumbo Palace Hotel",
+  tagline: { en: "Excellence in Practice", fr: "L'excellence en pratique" } as Localized,
+  foundedYear: 1984,
+  poweredBy: "Arreyginal Technologies",
   street: "Adamu Street, New Town",
   city: "Limbe",
   region: "South West Region",
@@ -12,10 +16,13 @@ export const hotel = {
   addressFull: "Adamu Street, New Town, Limbe, South West Region, Cameroon",
 };
 
-// ---------------------------------------------------------------------------
-// UNCONFIRMED - shown on the preview branch only (see PREVIEW_SHOW_UNCONFIRMED).
-// Give these to the owner to confirm before merging to main.
-// ---------------------------------------------------------------------------
+/** The hotel's public numbers, used for the "why guests return" figures. */
+export const stats = {
+  foundedYear: hotel.foundedYear,
+  years: new Date().getFullYear() - hotel.foundedYear,
+  rooms: 34,
+  clubRooms: 15,
+};
 
 /** Nightly rates in XAF. */
 export const roomsData: Room[] = [
@@ -23,18 +30,22 @@ export const roomsData: Room[] = [
     id: "executive-suite",
     name: { en: "Executive Suite", fr: "Suite Exécutive" },
     description: {
-      en: "A larger room with air conditioning, a private balcony and an en-suite bathroom with hot and cold water. Suits longer stays and business trips.",
-      fr: "Une chambre plus grande avec climatisation, balcon privé et salle de bain privée avec eau chaude et froide. Idéale pour les longs séjours et les voyages d'affaires.",
+      en: "Our executive rooms come with modern, comfortable amenities: air conditioning, an en-suite bathroom with hot and cold water, a mini-fridge and a private balcony for a restful stay.",
+      fr: "Nos chambres exécutives bénéficient d'équipements modernes et confortables : climatisation, salle de bain privée avec eau chaude et froide, mini-réfrigérateur et balcon privé pour un séjour reposant.",
     },
     capacity: { en: "Sleeps 2", fr: "2 personnes" },
     price: 25000,
     features: [
+      { en: "Double bed", fr: "Grand lit" },
       { en: "Air conditioning", fr: "Climatisation" },
       { en: "En-suite bathroom, hot & cold water", fr: "Salle de bain privée, eau chaude et froide" },
-      { en: "Private balcony", fr: "Balcon privé" },
       { en: "Flat-screen TV", fr: "Télévision à écran plat" },
       { en: "Mini-fridge", fr: "Mini-réfrigérateur" },
       { en: "Wi-Fi", fr: "Wi-Fi" },
+      { en: "Private balcony", fr: "Balcon privé" },
+      { en: "Restaurant access", fr: "Accès au restaurant" },
+      { en: "Snack bar access", fr: "Accès au snack-bar" },
+      { en: "Secure parking", fr: "Parking sécurisé" },
     ],
     mainImage: "/images/IMG-20240822-WA0056-7.webp",
     images: [
@@ -47,16 +58,20 @@ export const roomsData: Room[] = [
     id: "club-room",
     name: { en: "Club Room", fr: "Chambre Club" },
     description: {
-      en: "A comfortable, good-value room with a fan, an en-suite bathroom with hot and cold water, and a colour television.",
-      fr: "Une chambre confortable et abordable avec ventilateur, salle de bain privée avec eau chaude et froide, et télévision couleur.",
+      en: "We keep 15 club rooms, each with a comfortable bed, a fan, a colour television and an en-suite bathroom with hot and cold water. Good value in the heart of Limbe.",
+      fr: "Nous proposons 15 chambres club, chacune avec un lit confortable, un ventilateur, une télévision couleur et une salle de bain privée avec eau chaude et froide. Un bon rapport qualité-prix au cœur de Limbe.",
     },
     capacity: { en: "Sleeps 2", fr: "2 personnes" },
     price: 15000,
     features: [
+      { en: "Comfortable bed", fr: "Lit confortable" },
       { en: "Standing fan", fr: "Ventilateur" },
       { en: "En-suite bathroom, hot & cold water", fr: "Salle de bain privée, eau chaude et froide" },
       { en: "Colour TV", fr: "Télévision couleur" },
       { en: "Wi-Fi", fr: "Wi-Fi" },
+      { en: "Restaurant access", fr: "Accès au restaurant" },
+      { en: "Snack bar access", fr: "Accès au snack-bar" },
+      { en: "Secure parking", fr: "Parking sécurisé" },
     ],
     mainImage: "/images/IMG-20240822-WA0056-5.webp",
     images: [
@@ -66,15 +81,15 @@ export const roomsData: Room[] = [
   },
 ];
 
-/** Facilities. Opening hours are unconfirmed. */
+/** Facilities, with opening hours. */
 export const servicesData: Service[] = [
   {
     id: "restaurant",
     icon: "Utensils",
     title: { en: "Restaurant", fr: "Restaurant" },
     description: {
-      en: "Local and continental dishes served indoors, a short walk from the rooms.",
-      fr: "Plats locaux et continentaux servis à l'intérieur, à quelques pas des chambres.",
+      en: "Our restaurant serves local dishes, fresh Cameroonian sea-food breakfasts and continental cuisine, a short walk from the rooms.",
+      fr: "Notre restaurant sert des plats locaux, de petits-déjeuners aux fruits de mer camerounais et une cuisine continentale, à quelques pas des chambres.",
     },
     hours: { en: "Open 7:00 – 22:00", fr: "Ouvert de 7h00 à 22h00" },
     image: "/images/IMG-20240822-WA0069-1.webp",
@@ -84,8 +99,8 @@ export const servicesData: Service[] = [
     icon: "Coffee",
     title: { en: "Snack bar", fr: "Snack-bar" },
     description: {
-      en: "A relaxed bar for drinks and small bites in the evening.",
-      fr: "Un bar détendu pour boire un verre et grignoter le soir.",
+      en: "A relaxed snack bar for drinks, small bites and a quiet evening, with local draft beer, tropical juices and coffee.",
+      fr: "Un snack-bar détendu pour boire un verre, grignoter et passer une soirée tranquille, avec bière locale à la pression, jus tropicaux et café.",
     },
     hours: { en: "Open 10:00 – 00:00", fr: "Ouvert de 10h00 à minuit" },
     image: "/images/IMG-20240822-WA0072.webp",
@@ -93,10 +108,10 @@ export const servicesData: Service[] = [
   {
     id: "parking",
     icon: "Car",
-    title: { en: "Parking", fr: "Parking" },
+    title: { en: "Secure parking", fr: "Parking sécurisé" },
     description: {
-      en: "Parking on the hotel grounds, a short distance from the entrance.",
-      fr: "Stationnement dans l'enceinte de l'hôtel, à quelques mètres de l'entrée.",
+      en: "Spacious parking inside our gated compound, watched by on-site security day and night, and free for guests.",
+      fr: "Un parking spacieux dans notre enceinte clôturée, surveillé par la sécurité jour et nuit, gratuit pour les clients.",
     },
     image: "/images/IMG-20240822-WA0061-1.webp",
   },
@@ -105,8 +120,8 @@ export const servicesData: Service[] = [
     icon: "Zap",
     title: { en: "Standby generator", fr: "Groupe électrogène" },
     description: {
-      en: "A standby generator keeps the lights and fans on during power cuts.",
-      fr: "Un groupe électrogène de secours maintient l'éclairage et les ventilateurs pendant les coupures.",
+      en: "A heavy-duty standby generator starts within seconds of a power cut, keeping the lights, fans, air conditioning and hot water on.",
+      fr: "Un groupe électrogène de secours démarre en quelques secondes après une coupure, maintenant l'éclairage, les ventilateurs, la climatisation et l'eau chaude.",
     },
     image: "/images/IMG-20240822-WA0067.webp",
   },
@@ -115,18 +130,28 @@ export const servicesData: Service[] = [
     icon: "ConciergeBell",
     title: { en: "Front desk", fr: "Réception" },
     description: {
-      en: "A staffed front desk to help with check-in, luggage and questions about Limbe.",
-      fr: "Une réception ouverte pour l'enregistrement, les bagages et vos questions sur Limbe.",
+      en: "Our front desk is staffed around the clock to help with check-in, luggage, taxis and questions about Limbe.",
+      fr: "Notre réception est ouverte 24h/24 pour vous aider avec l'enregistrement, les bagages, les taxis et vos questions sur Limbe.",
     },
     hours: { en: "Staffed 24/7", fr: "Ouvert 24h/24" },
     image: "/images/IMG-20240822-WA0059-7.webp",
   },
 ];
 
-/** Check-in / check-out. Unconfirmed. */
-export const policies: { checkIn: Localized; checkOut: Localized } = {
+/** Check-in, check-out and extra-bed policy. */
+export const policies: {
+  checkIn: Localized;
+  checkOut: Localized;
+  extraBedsHeading: Localized;
+  extraBeds: Localized;
+} = {
   checkIn: { en: "Check-in from 12:00", fr: "Arrivée à partir de 12h00" },
   checkOut: { en: "Check-out by 12:00", fr: "Départ avant 12h00" },
+  extraBedsHeading: { en: "Extra beds & children", fr: "Lits d'appoint et enfants" },
+  extraBeds: {
+    en: "Children under 10 stay free when sharing existing bedding. Extra beds can be arranged in the Executive Suite; ask the front desk when you book.",
+    fr: "Les enfants de moins de 10 ans séjournent gratuitement dans les lits existants. Des lits d'appoint peuvent être installés dans la Suite Exécutive ; demandez à la réception au moment de réserver.",
+  },
 };
 
 /** Photo captions. Every image below is a real photo of the hotel. */
@@ -144,12 +169,12 @@ export const galleryData: GalleryItem[] = [
   {
     url: "/images/IMG-20240822-WA0056-7.webp",
     category: "rooms",
-    caption: { en: "Guest room bed", fr: "Lit de chambre" },
+    caption: { en: "Executive Suite bed", fr: "Lit de la Suite Exécutive" },
   },
   {
     url: "/images/IMG-20240822-WA0057-7.webp",
     category: "rooms",
-    caption: { en: "Wardrobe", fr: "Armoire" },
+    caption: { en: "Wardrobe and fan", fr: "Armoire et ventilateur" },
   },
   {
     url: "/images/IMG-20240822-WA0058-7.webp",
@@ -183,27 +208,46 @@ export const faqsData: FaqItem[] = [
     },
   },
   {
+    id: "faq-room-types",
+    question: {
+      en: "What is the difference between the Executive Suite and the Club Room?",
+      fr: "Quelle est la différence entre la Suite Exécutive et la Chambre Club ?",
+    },
+    answer: {
+      en: "The Executive Suite is XAF 25,000 a night, with air conditioning, a flat-screen TV, a mini-fridge and a private balcony. The Club Room is XAF 15,000 a night, with a fan, a colour TV and a private bathroom. Both have hot and cold water.",
+      fr: "La Suite Exécutive coûte 25 000 XAF par nuit, avec climatisation, télévision à écran plat, mini-réfrigérateur et balcon privé. La Chambre Club coûte 15 000 XAF par nuit, avec ventilateur, télévision couleur et salle de bain privée. Les deux disposent de l'eau chaude et froide.",
+    },
+  },
+  {
+    id: "faq-amenities",
+    question: { en: "What is included in my stay?", fr: "Qu'est-ce qui est inclus dans mon séjour ?" },
+    answer: {
+      en: "All rooms include gated parking, standby electricity, Wi-Fi, and access to the restaurant and the snack bar.",
+      fr: "Toutes les chambres comprennent le parking dans l'enceinte, l'électricité de secours, le Wi-Fi et l'accès au restaurant et au snack-bar.",
+    },
+  },
+  {
     id: "faq-location",
-    question: { en: "Where are you?", fr: "Où êtes-vous situés ?" },
+    question: { en: "Where are you, and what is nearby?", fr: "Où êtes-vous situés, et qu'y a-t-il à proximité ?" },
     answer: {
-      en: "On Adamu Street, New Town, Limbe, in Cameroon's South West Region.",
-      fr: "À Adamu Street, New Town, Limbe, dans la région du Sud-Ouest du Cameroun.",
+      en: "We are on Adamu Street, New Town, Limbe, about 950 m from the Victoria Botanic Gardens and about 500 m from Limbe's black-sand beaches.",
+      fr: "Nous sommes à Adamu Street, New Town, Limbe, à environ 950 m des jardins botaniques de Victoria et à environ 500 m des plages de sable noir de Limbe.",
     },
   },
   {
-    id: "faq-payment",
-    question: { en: "How do I pay?", fr: "Comment payer ?" },
+    id: "faq-power",
+    question: { en: "Do you have backup electricity?", fr: "Avez-vous de l'électricité de secours ?" },
     answer: {
-      en: "Payment is arranged with the front desk. Call or message us to confirm the options available.",
-      fr: "Le paiement se fait avec la réception. Appelez-nous ou écrivez-nous pour confirmer les options disponibles.",
+      en: "Yes. A standby generator starts automatically during a power cut to keep the fans, air conditioning and hot water running.",
+      fr: "Oui. Un groupe électrogène de secours démarre automatiquement pendant une coupure pour maintenir les ventilateurs, la climatisation et l'eau chaude.",
     },
   },
   {
-    id: "faq-accessibility",
-    question: { en: "Can I reach you at night?", fr: "Peut-on vous joindre la nuit ?" },
+    id: "faq-checkin",
+    question: { en: "What are the check-in and check-out times?", fr: "Quels sont les horaires d'arrivée et de départ ?" },
     answer: {
-      en: "Yes. Call or send a WhatsApp message any time and we will get back to you.",
-      fr: "Oui. Appelez-nous ou envoyez un message WhatsApp à tout moment et nous vous répondrons.",
+      en: "Check-in is from 12:00 and check-out is by 12:00. Tell the front desk in advance if you need a late check-out or an early check-in.",
+      fr: "L'arrivée se fait à partir de 12h00 et le départ avant 12h00. Prévenez la réception à l'avance si vous avez besoin d'un départ tardif ou d'une arrivée tôt.",
     },
   },
 ];

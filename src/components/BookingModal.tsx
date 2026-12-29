@@ -6,7 +6,6 @@ import { useBooking } from "../context/BookingContext";
 import { openWhatsApp } from "../lib/whatsapp";
 import { formatXAF, isValidPhone, nightsBetween, todayISO } from "../lib/forms";
 import { roomsData } from "../config/hotel";
-import { PREVIEW_SHOW_UNCONFIRMED } from "../config/site";
 
 interface Values {
   name: string;
@@ -93,7 +92,7 @@ export function BookingModal() {
   const min = todayISO();
   const nights = nightsBetween(values.checkIn, values.checkOut);
   const room = roomsData.find((r) => r.id === values.roomId);
-  const showRates = PREVIEW_SHOW_UNCONFIRMED && Boolean(room);
+  const showRates = Boolean(room);
   const total = showRates && room ? room.price * nights : 0;
 
   function validate(v: Values): Errors {

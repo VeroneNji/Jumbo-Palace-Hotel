@@ -1,11 +1,12 @@
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
 import { CONTACT, MAPS_URL } from "../config/site";
-import { hotel } from "../config/hotel";
+import { hotel, servicesData } from "../config/hotel";
 
 /** The hotel's contact details, in one place. */
 export function ContactDetails() {
-  const { t } = useLanguage();
+  const { t, pick } = useLanguage();
+  const frontDesk = servicesData.find((service) => service.id === "front-desk");
 
   return (
     <ul className="detail-list">
@@ -16,6 +17,7 @@ export function ContactDetails() {
           <a href={CONTACT.phonePrimaryHref}>{CONTACT.phonePrimary}</a>
           <br />
           <a href={CONTACT.phoneSecondaryHref}>{CONTACT.phoneSecondary}</a>
+          <span className="hint"> ({t.contact.phoneHint})</span>
         </span>
       </li>
       <li>
@@ -43,6 +45,15 @@ export function ContactDetails() {
           </a>
         </span>
       </li>
+      {frontDesk?.hours && (
+        <li>
+          <Clock size={18} aria-hidden="true" />
+          <span>
+            <strong>{t.contact.hoursHeading}</strong>
+            {pick(frontDesk.hours)}
+          </span>
+        </li>
+      )}
     </ul>
   );
 }

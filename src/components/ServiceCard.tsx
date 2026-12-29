@@ -1,7 +1,6 @@
 import { Car, Coffee, ConciergeBell, Utensils, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
-import { PREVIEW_SHOW_UNCONFIRMED } from "../config/site";
 import type { Service } from "../types";
 
 const ICONS: Record<string, LucideIcon> = { Utensils, Coffee, Car, Zap, ConciergeBell };
@@ -21,7 +20,7 @@ export function ServiceCard({ service }: { service: Service }) {
           {pick(service.title)}
         </h3>
         <p style={{ color: "var(--ink-soft)", marginBottom: 0 }}>{pick(service.description)}</p>
-        {PREVIEW_SHOW_UNCONFIRMED && service.hours && (
+        {service.hours && (
           <p className="pill" style={{ marginTop: "0.85rem" }}>
             {pick(service.hours)}
           </p>

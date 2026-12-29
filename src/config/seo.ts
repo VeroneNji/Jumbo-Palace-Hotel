@@ -1,17 +1,8 @@
 import type { Localized } from "../types";
-import { PREVIEW_SHOW_UNCONFIRMED } from "./site";
 
 export interface RouteMeta {
   title: Localized;
   description: Localized;
-}
-
-// Sentences about facilities and room features that the owner has not confirmed
-// yet. They are appended to the page description only while the preview flag is
-// on, so a build with the flag off never mentions them.
-function withPreview(base: Localized, extra: Localized): Localized {
-  if (!PREVIEW_SHOW_UNCONFIRMED) return base;
-  return { en: `${base.en} ${extra.en}`, fr: `${base.fr} ${extra.fr}` };
 }
 
 // Per-route page titles and descriptions, used by the runtime (client-side
@@ -22,64 +13,40 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       en: "Jumbo Palace Hotel | Rooms in Limbe, Cameroon",
       fr: "Jumbo Palace Hotel | Chambres à Limbe, Cameroun",
     },
-    description: withPreview(
-      {
-        en: "Jumbo Palace Hotel on Adamu Street, New Town, Limbe, Cameroon. Book by phone or WhatsApp.",
-        fr: "Jumbo Palace Hotel, Adamu Street, New Town, Limbe, Cameroun. Réservez par téléphone ou WhatsApp.",
-      },
-      {
-        en: "Comfortable rooms, a restaurant and a snack bar.",
-        fr: "Des chambres confortables, un restaurant et un snack-bar.",
-      }
-    ),
+    description: {
+      en: "Jumbo Palace Hotel on Adamu Street, New Town, Limbe, Cameroon. 34 rooms, a restaurant, a snack bar and secure parking. Book by phone or WhatsApp.",
+      fr: "Jumbo Palace Hotel, Adamu Street, New Town, Limbe, Cameroun. 34 chambres, un restaurant, un snack-bar et un parking sécurisé. Réservez par téléphone ou WhatsApp.",
+    },
   },
   "/rooms": {
     title: {
       en: "Rooms & Rates | Jumbo Palace Hotel, Limbe",
       fr: "Chambres et tarifs | Jumbo Palace Hotel, Limbe",
     },
-    description: withPreview(
-      {
-        en: "Rooms at Jumbo Palace Hotel in Limbe, Cameroon. Send a request and we will confirm availability with you.",
-        fr: "Chambres au Jumbo Palace Hotel à Limbe, au Cameroun. Envoyez une demande et nous confirmerons la disponibilité.",
-      },
-      {
-        en: "The Executive Suite and the Club Room, both with an en-suite bathroom with hot and cold water.",
-        fr: "La Suite Exécutive et la Chambre Club, avec salle de bain privée avec eau chaude et froide.",
-      }
-    ),
+    description: {
+      en: "The Executive Suite and the Club Room at Jumbo Palace Hotel, Limbe, Cameroon. 34 rooms in total, each with an en-suite bathroom with hot and cold water.",
+      fr: "La Suite Exécutive et la Chambre Club du Jumbo Palace Hotel, à Limbe, au Cameroun. 34 chambres au total, chacune avec salle de bain privée avec eau chaude et froide.",
+    },
   },
   "/services": {
     title: {
       en: "Facilities | Jumbo Palace Hotel, Limbe",
       fr: "Équipements | Jumbo Palace Hotel, Limbe",
     },
-    description: withPreview(
-      {
-        en: "Facilities at Jumbo Palace Hotel in Limbe, Cameroon. Call or message us and we will tell you what is available.",
-        fr: "Équipements du Jumbo Palace Hotel à Limbe, au Cameroun. Appelez-nous ou écrivez-nous pour connaître ce qui est disponible.",
-      },
-      {
-        en: "Restaurant, snack bar, parking, standby generator and a staffed front desk.",
-        fr: "Restaurant, snack-bar, parking, groupe électrogène et réception.",
-      }
-    ),
+    description: {
+      en: "Restaurant, snack bar, secure parking, standby generator and a 24/7 front desk at Jumbo Palace Hotel, Limbe, Cameroon.",
+      fr: "Restaurant, snack-bar, parking sécurisé, groupe électrogène et réception 24h/24 au Jumbo Palace Hotel, à Limbe, au Cameroun.",
+    },
   },
   "/gallery": {
     title: {
       en: "Photos | Jumbo Palace Hotel, Limbe",
       fr: "Photos | Jumbo Palace Hotel, Limbe",
     },
-    description: withPreview(
-      {
-        en: "Real photos of Jumbo Palace Hotel in Limbe, Cameroon: the building and the guest rooms.",
-        fr: "De vraies photos du Jumbo Palace Hotel à Limbe, au Cameroun : le bâtiment et les chambres.",
-      },
-      {
-        en: "Also the bathrooms and the snack bar.",
-        fr: "Ainsi que les salles de bain et le snack-bar.",
-      }
-    ),
+    description: {
+      en: "Real photos of Jumbo Palace Hotel in Limbe, Cameroon: the building, the guest rooms, the bathrooms and the snack bar.",
+      fr: "De vraies photos du Jumbo Palace Hotel à Limbe, au Cameroun : le bâtiment, les chambres, les salles de bain et le snack-bar.",
+    },
   },
   "/about": {
     title: {
@@ -87,8 +54,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       fr: "À propos | Jumbo Palace Hotel, Limbe",
     },
     description: {
-      en: "Jumbo Palace Hotel is on Adamu Street, New Town, Limbe, in Cameroon's South West Region. Contact us by phone or WhatsApp.",
-      fr: "Le Jumbo Palace Hotel se trouve à Adamu Street, New Town, Limbe, dans la région du Sud-Ouest du Cameroun. Contactez-nous par téléphone ou WhatsApp.",
+      en: "Jumbo Palace Hotel has welcomed guests to Limbe, Cameroon, since 1984. Read our history, milestones and values.",
+      fr: "Le Jumbo Palace Hotel accueille ses clients à Limbe, au Cameroun, depuis 1984. Découvrez notre histoire, nos étapes et nos valeurs.",
     },
   },
   "/reviews": {

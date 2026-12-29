@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { MapPin } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
 import { CONTACT, MAPS_URL } from "../config/site";
-import { hotel } from "../config/hotel";
+import { hotel, servicesData } from "../config/hotel";
 
 const PAGES: { to: string; key: "home" | "rooms" | "services" | "gallery" | "about" | "reviews" | "faq" | "contact" }[] = [
   { to: "/", key: "home" },
@@ -16,8 +16,9 @@ const PAGES: { to: string; key: "home" | "rooms" | "services" | "gallery" | "abo
 ];
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, pick } = useLanguage();
   const year = new Date().getFullYear();
+  const hours = servicesData.filter((service) => service.hours);
 
   return (
     <footer className="site-foot">
@@ -29,6 +30,9 @@ export function Footer() {
             </span>
             <strong>{hotel.name}</strong>
           </span>
+          <p style={{ marginBottom: "0.35rem", color: "#e9d3ab", fontWeight: 600 }}>
+            {pick(hotel.tagline)}
+          </p>
           <p style={{ maxWidth: "26rem" }}>{hotel.addressFull}</p>
           <a
             href={MAPS_URL}
@@ -75,12 +79,24 @@ export function Footer() {
               </a>
             </li>
           </ul>
+
+          <h3 style={{ marginTop: "1.1rem" }}>{t.footer.hoursHeading}</h3>
+          <ul>
+            {hours.map((service) => (
+              <li key={service.id}>
+                {pick(service.title)}: {pick(service.hours!)}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
       <div className="container site-foot__bottom">
         <span>
           © {year} {hotel.name}. {t.footer.rights}
+        </span>
+        <span>
+          {t.footer.poweredByPrefix} {hotel.poweredBy}
         </span>
         <Link to="/privacy">{t.footer.privacy}</Link>
       </div>
