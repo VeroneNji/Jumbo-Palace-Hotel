@@ -14,7 +14,6 @@ export const Gallery: React.FC = () => {
   const categories = [
     { value: "all", label: "All Photos" },
     { value: "rooms", label: "Executive Rooms" },
-    { value: "reception", label: "Reception & Lobby" },
     { value: "snack-bar", label: "Snack Bar & cafe" },
     { value: "exterior", label: "Exterior & Generator" }
   ];
@@ -43,7 +42,7 @@ export const Gallery: React.FC = () => {
       {/* 1. CINEMATIC BANNER */}
       <CinematicHeader
         title="Visual Portfolio"
-        backgroundImage="https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Outside-2048x1152.jpg"
+        backgroundImage="/images/IMG-20240822-WA0067.webp"
         breadcrumbs={[
           { label: "Home", path: "/" },
           { label: "Visual Portfolio" }

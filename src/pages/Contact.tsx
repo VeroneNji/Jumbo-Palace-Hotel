@@ -47,7 +47,7 @@ export const Contact: React.FC = () => {
       {/* 1. CINEMATIC BANNER */}
       <CinematicHeader
         title="Get in Touch"
-        backgroundImage="https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Reception-Area-1-1024x576.jpg"
+        backgroundImage="/images/IMG-20240822-WA0067.webp"
         breadcrumbs={[
           { label: "Home", path: "/" },
           { label: "Connect Coordinates" }

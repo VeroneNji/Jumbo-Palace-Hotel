@@ -29,12 +29,12 @@ export const roomsData: Room[] = [
     price: 25000,
     description: "Our executive rooms are complemented with modern and luxurious amenities for a wonderful stay. Air conditioned with a private balcony offering premium ventilation and refined comfort for business executives or group visits.",
     features: ["🛏 Luxury Bed", "📺 Flat screen TV", "❄️ Air Conditioning", "🚿 Hot & Cold Bath", "🧊 Mini-fridge", "📶 High-speed Wi-Fi", "🍽 Restaurant Access", "🅿️ Secure Parking", "🍹 Snack Bar Access", "🏞 Private Balcony"],
-    mainImage: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-25k-Rooms-TV-Bath-Hot-Cold-Water-Bed.-11-1024x576.jpg",
+    mainImage: "/images/IMG-20240822-WA0056-7.webp",
     images: [
-      "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-25k-Rooms-TV-Bath-Hot-Cold-Water-Bed.-11-1024x576.jpg",
-      "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-25k-Rooms-TV-Bath-Hot-Cold-Water-Bed.-7-1-300x169.jpg",
-      "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-25k-Rooms-TV-Bath-Hot-Cold-Water-Bed.-2-300x135.webp",
-      "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-25k-Rooms-TV-Bath-Hot-Cold-Water-Bed.-13-300x169.jpg"
+      "/images/IMG-20240822-WA0056-7.webp",
+      "/images/IMG-20240822-WA0059-7.webp",
+      "/images/IMG-20240822-WA0057-7.webp",
+      "/images/IMG-20240822-WA0058-7.webp"
     ]
   },
   {
@@ -44,11 +44,11 @@ export const roomsData: Room[] = [
     price: 15000,
     description: "We offer 15 club rooms designed with a vibrant, welcoming touch to enhance your spirits for a happening holiday. A perfect blend of comfort and budget-friendly access in the heart of Limbe.",
     features: ["🛏 Comfortable Bed", "📺 Color TV", "🌀 Cool Air Fan", "🚿 Hot & Cold Bath", "📶 Secure Wi-Fi", "🍽 Restaurant Access", "🅿️ Secure Parking", "🍹 Snack Bar Access"],
-    mainImage: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-15k-Rooms-TV-Bath-Hot-Cold-Water-Bed.-5-1-300x169.jpg",
+    mainImage: "/images/IMG-20240822-WA0056-5.webp",
     images: [
-      "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-15k-Rooms-TV-Bath-Hot-Cold-Water-Bed.-5-1-300x169.jpg",
-      "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-15k-Rooms-TV-Bath-Hot-Cold-Water-Bed.-6-300x169.jpg",
-      "https://jumbopalace.com/wp-content/uploads/2025/08/15k-Rooms-TV-AC-Hot-Cold-Water-3-300x169.webp"
+      "/images/IMG-20240822-WA0056-5.webp",
+      "/images/IMG-20240822-WA0059-7.webp",
+      "/images/IMG-20240822-WA0058-7.webp"
     ]
   }
 ];
@@ -98,55 +98,47 @@ export const servicesData: Service[] = [
     title: "Premium Restaurant",
     icon: "Utensils",
     description: "Our newly upgraded restaurant offers gourmet local dishes, fresh Cameroonian sea-food breakfasts, and fine continental cuisine crafted by expert chefs. Open from 7:00 AM to 10:00 PM.",
-    image: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Reception-Area-Drinks-300x169.jpg"
+    image: "/images/IMG-20240822-WA0069-1.webp"
   },
   {
     id: "srv-generator",
     title: "Standby Electrical Generator",
     icon: "Zap",
     description: "Never worry about power interruptions. Our heavy-duty on-site standby generator guarantees active electricity, fully charged rooms, and operational air conditioning 24/7.",
-    image: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-Standby-Electrical-Generator-300x169.jpg"
+    image: "/images/IMG-20240822-WA0067.webp"
   },
   {
     id: "srv-parking",
     title: "Secure Integrated Parking",
     icon: "ShieldCheck",
     description: "Enjoy absolute peace of mind. Our gated hotel enclosure offers spacious parking, fully watched by active on-site security personnel day and night.",
-    image: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Entrance-and-Parking-Area-1-300x169.jpg"
+    image: "/images/IMG-20240822-WA0061-1.webp"
   },
   {
     id: "srv-bar",
     title: "Exclusive Snack Bar",
     icon: "GlassWater",
     description: "Unwind at our sophisticated snack bar offering micro-brewed draft beers, fresh tropical drinks, coffees, and a relaxed, premium music atmosphere. Open 10:00 AM to Midnight.",
-    image: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Snack-Bar-5-300x169.jpg"
+    image: "/images/IMG-20240822-WA0072.webp"
   },
   {
     id: "srv-reception",
     title: "24/7 Premium Concierge",
     icon: "ConciergeBell",
     description: "Our front desk is staffed non-stop to assist with reservation entries, luggage management, taxi bookings, and local tourism inquiries around Limbe.",
-    image: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Reception-Area-1-300x169.jpg"
+    image: "/images/IMG-20240822-WA0059-7.webp"
   }
 ];
 
 export const galleryData = [
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Entrance-and-Parking-Area-1-1024x576.jpg", category: "exterior", caption: "Jumbo Palace Main Entrance & Parking Space" },
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Reception-Area-1-1024x576.jpg", category: "reception", caption: "Premium Reception Area & Lobby Layout" },
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-25k-Rooms-TV-Bath-Hot-Cold-Water-Bed.-7-1-1024x576.jpg", category: "rooms", caption: "Executive Suite Cozy Bed Arrangement" },
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-15k-Rooms-TV-Bath-Hot-Cold-Water-Bed.-5-1-1024x576.jpg", category: "rooms", caption: "Club Room Comfort Styling" },
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-15k-Rooms-TV-Bath-Hot-Cold-Water-Bed.-6-1024x576.jpg", category: "rooms", caption: "Club Room Clean Perspective" },
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-25k-Rooms-TV-Bath-Hot-Cold-Water-Bed.-2-1024x576.jpg", category: "rooms", caption: "Executive Room Side Table Aesthetics" },
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-25k-Rooms-TV-Bath-Hot-Cold-Water-Bed.-13-1024x576.jpg", category: "rooms", caption: "Executive Suite Multi-Perspective Screen" },
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Snack-Bar-5-1024x576.jpg", category: "snack-bar", caption: "Vibrant Snack Bar & Sitting Counter" },
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-Snack-Bar-8-1024x576.jpg", category: "snack-bar", caption: "Cozy Snack Bar Drinks Shelf Setup" },
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-Jumbo-Palace-Snack-Bar-3-1024x576.jpg", category: "snack-bar", caption: "Elegant Snack Bar Tables & Microbrew Accent" },
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Reception-Area-Drinks-1024x576.jpg", category: "reception", caption: "Lobby Refreshments Display Case" },
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-Standby-Electrical-Generator-1024x576.jpg", category: "exterior", caption: "Standby 24/7 Electrical Backup System" },
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Reception-Area-6-1024x576.jpg", category: "reception", caption: "Reception Front Desk Side-View" },
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Reception-Area-1024x576.jpg", category: "reception", caption: "Lobby Sitting Lounge High Comfort" },
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Reception-Area-3-1024x576.jpg", category: "reception", caption: "Warm Lobby Standard Welcome Unit" },
-  { url: "https://jumbopalace.com/wp-content/uploads/2025/08/15k-Rooms-TV-AC-Hot-Cold-Water-3-1024x576.jpg", category: "rooms", caption: "Standard Suite Cooling & Entertainment Deck" }
+  { url: "/images/IMG-20240822-WA0067.webp", category: "exterior", caption: "Hotel Building Exterior" },
+  { url: "/images/IMG-20240822-WA0061-1.webp", category: "exterior", caption: "Hotel Frontage and Parking" },
+  { url: "/images/IMG-20240822-WA0056-7.webp", category: "rooms", caption: "Executive Suite Bed" },
+  { url: "/images/IMG-20240822-WA0057-7.webp", category: "rooms", caption: "Guest Room Wardrobe and Fan" },
+  { url: "/images/IMG-20240822-WA0058-7.webp", category: "rooms", caption: "Guest Bathroom" },
+  { url: "/images/IMG-20240822-WA0059-7.webp", category: "rooms", caption: "Guest Room Study Desk" },
+  { url: "/images/IMG-20240822-WA0069-1.webp", category: "snack-bar", caption: "Snack Bar Lounge Seating" },
+  { url: "/images/IMG-20240822-WA0072.webp", category: "snack-bar", caption: "Snack Bar Drinks Display" }
 ];
 
 export const faqsData: FAQItem[] = [

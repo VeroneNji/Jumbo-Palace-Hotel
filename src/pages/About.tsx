@@ -14,7 +14,7 @@ export const About: React.FC = () => {
       {/* 1. CINEMATIC BANNER */}
       <CinematicHeader
         title="Our Noble Heritage"
-        backgroundImage="https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Reception-Area-1-1024x576.jpg"
+        backgroundImage="/images/IMG-20240822-WA0067.webp"
         breadcrumbs={[
           { label: "Home", path: "/" },
           { label: "About Our Legacy" }
@@ -43,15 +43,15 @@ export const About: React.FC = () => {
             <div className="narrative-visuals">
               <div className="big-frame">
                 <img
-                  src="https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Reception-Area-1-1024x576.jpg"
-                  alt="Historic Jumbo Palace Lobby and Reception Desk"
+                  src="/images/IMG-20240822-WA0067.webp"
+                  alt="Jumbo Palace Hotel exterior"
                   loading="lazy"
                 />
               </div>
               <div className="small-clip">
                 <img
-                  src="https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Reception-Area-Drinks-300x169.jpg"
-                  alt="Delicious hotel drinks showcase"
+                  src="/images/IMG-20240822-WA0072.webp"
+                  alt="Snack bar drinks shelf"
                   loading="lazy"
                 />
               </div>

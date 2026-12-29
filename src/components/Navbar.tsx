@@ -84,11 +84,7 @@ export const Navbar: React.FC = () => {
           {/* Logo Brand left */}
           <NavLink to="/" className="nav-logo">
             <div className="logo-img-wrapper">
-              <img
-                src="https://jumbopalace.com/wp-content/uploads/2025/08/cropped-logo-100x100.png"
-                alt="Jumbo Palace Hotel Brand Logo"
-                className="logo"
-              />
+              <span className="logo-mark" aria-label="Jumbo Palace">JP</span>
             </div>
             <div className="logo-text-block">
               <span className="hotel-title">JUMBO PALACE</span>

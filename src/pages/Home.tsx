@@ -164,7 +164,7 @@ export const Home: React.FC = () => {
           <div className="hero-image-column">
             <div className="hero-room-image-wrapper">
               <img
-                src="https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Hotel-25k-Rooms-TV-Bath-Hot-Cold-Water-Bed.-11-1024x576.jpg"
+                src="/images/IMG-20240822-WA0056-7.webp"
                 alt="Executive Suite Bed Layout"
                 className="hero-room-img"
               />
@@ -296,8 +296,8 @@ export const Home: React.FC = () => {
             {/* Panel 1: Beach Access */}
             <div className="immersive-panel panel-large">
               <img
-                src="https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Entrance-and-Parking-Area-1-300x169.jpg"
-                alt="Limbe volcanic black sands beach coastline access"
+                src="/images/IMG-20240822-WA0067.webp"
+                alt="Jumbo Palace Hotel exterior"
                 className="panel-img"
               />
               <div className="panel-gradient-overlay"></div>
@@ -313,8 +313,8 @@ export const Home: React.FC = () => {
             {/* Panel 2: Botanic Gardens */}
             <div className="immersive-panel">
               <img
-                src="https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Reception-Area-Drinks-300x169.jpg"
-                alt="Victorian garden rainforest jungle trail guide"
+                src="/images/IMG-20240822-WA0056-5.webp"
+                alt="Lounge seating area"
                 className="panel-img"
               />
               <div className="panel-gradient-overlay"></div>
@@ -330,8 +330,8 @@ export const Home: React.FC = () => {
             {/* Panel 3: Gourmet Local Restaurant */}
             <div className="immersive-panel">
               <img
-                src="https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Snack-Bar-5-300x169.jpg"
-                alt="Premium gourmet dinner bar drinks selection"
+                src="/images/IMG-20240822-WA0072.webp"
+                alt="Snack bar drinks shelf"
                 className="panel-img"
               />
               <div className="panel-gradient-overlay"></div>
@@ -502,7 +502,7 @@ export const Home: React.FC = () => {
           {/* Right Column: Bleeding image with no padding */}
           <div className="split-image-block">
             <img
-              src="https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Reception-Area-1-1024x576.jpg"
+              src="/images/IMG-20240822-WA0056-5.webp"
               alt="Luxury Reception Lobby Area"
               className="split-bleed-img"
             />

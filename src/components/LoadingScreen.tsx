@@ -32,11 +32,7 @@ export const LoadingScreen: React.FC = () => {
     <div className={`loading-overlay ${isVisible ? "visible" : "fade-out"}`}>
       <div className="loader-brand-content">
         <div className="loader-logo-container">
-          <img
-            src="https://jumbopalace.com/wp-content/uploads/2025/08/cropped-logo-100x100.png"
-            alt="Jumbo Palace Hotel Seal"
-            className="loader-logo"
-          />
+          <span className="loader-logo" aria-label="Jumbo Palace">JP</span>
         </div>
         <h2 className="loader-brand-name">Jumbo Palace Hotel</h2>
         <div className="loader-champagne-line">

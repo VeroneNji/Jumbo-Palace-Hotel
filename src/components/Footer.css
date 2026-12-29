@@ -51,6 +51,13 @@
   border-radius: 50%;
   border: 1.5px solid var(--secondary);
   background-color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dark);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
 }
 
 .footer-logo-meta {

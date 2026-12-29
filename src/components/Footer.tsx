@@ -16,11 +16,7 @@ export const Footer: React.FC = () => {
         {/* Column 1: Logo & About Block */}
         <div className="footer-column brand-column">
           <div className="footer-logo">
-            <img
-              src="https://jumbopalace.com/wp-content/uploads/2025/08/cropped-logo-100x100.png"
-              alt="Jumbo Palace Hotel Brand Symbol"
-              className="footer-logo-img"
-            />
+            <span className="footer-logo-img" aria-label="Jumbo Palace">JP</span>
             <div className="footer-logo-meta">
               <span className="footer-brand-title">Jumbo Palace</span>
               <span className="footer-brand-tagline">Excellence in Practice</span>

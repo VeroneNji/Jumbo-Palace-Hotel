@@ -32,7 +32,7 @@ export const Services: React.FC = () => {
       {/* 1. CINEMATIC BANNER */}
       <CinematicHeader
         title="Services & Facilities"
-        backgroundImage="https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Snack-Bar-5-1024x576.jpg"
+        backgroundImage="/images/IMG-20240822-WA0072.webp"
         breadcrumbs={[
           { label: "Home", path: "/" },
           { label: "Hotel Services" }
@@ -121,7 +121,7 @@ export const Services: React.FC = () => {
           <div className="perks-grid">
             <div className="perk-card">
               <div className="perk-image-wrapper">
-                <img src="https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Entrance-and-Parking-Area-1-300x169.jpg" alt="Victoria Botanic Gardens Canopy Paths" loading="lazy" />
+                <img src="/images/IMG-20240822-WA0067.webp" alt="Jumbo Palace Hotel exterior" loading="lazy" />
               </div>
               <div className="perk-body">
                 <h3>Botanic Garden Access</h3>
@@ -133,7 +133,7 @@ export const Services: React.FC = () => {
 
             <div className="perk-card">
               <div className="perk-image-wrapper">
-                <img src="https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Snack-Bar-5-300x169.jpg" alt="Limbe Beach coastlines grilles" loading="lazy" />
+                <img src="/images/IMG-20240822-WA0072.webp" alt="Snack bar drinks shelf" loading="lazy" />
               </div>
               <div className="perk-body">
                 <h3>Coastal Beach Pathways</h3>

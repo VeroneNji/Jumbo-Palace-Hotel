@@ -15,7 +15,7 @@ export const Rooms: React.FC = () => {
       {/* 1. CINEMATIC BANNER */}
       <CinematicHeader
         title="Suites & Rooms"
-        backgroundImage="https://jumbopalace.com/wp-content/uploads/2025/08/Jumbo-Palace-Rest-Room-7-1024x576.jpg"
+        backgroundImage="/images/IMG-20240822-WA0056-7.webp"
         breadcrumbs={[
           { label: "Home", path: "/" },
           { label: "Our Suites" }
