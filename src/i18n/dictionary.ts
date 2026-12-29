@@ -34,7 +34,7 @@ export const en = {
     kicker: "Limbe, Cameroon",
     title: "Jumbo Palace Hotel",
     subtitle:
-      "Comfortable rooms in the centre of Limbe, Cameroon. Book by phone, on WhatsApp, or with a request from this site.",
+      "Stay in Limbe, Cameroon. Book by phone, on WhatsApp, or with a request from this site.",
     primaryCta: "Book a room",
     secondaryCta: "Message the front desk",
     roomsHeading: "Rooms",
@@ -51,11 +51,8 @@ export const en = {
   },
   rooms: {
     title: "Rooms",
-    intro:
-      "Two simple room types, both with an en-suite bathroom with hot and cold water. Prices are shown for the preview and are being confirmed with the hotel.",
+    intro: "Two room types. Send a request and we will confirm what is available and the rate with you.",
     perNight: "per night",
-    from: "from",
-    sleeps: "Sleeps",
     included: "In the room",
     requestRoom: "Request this room",
     pendingNote:
@@ -64,6 +61,8 @@ export const en = {
   services: {
     title: "Facilities",
     intro: "What is available during your stay.",
+    publicNote:
+      "We are confirming our list of facilities with the hotel. Call or message us and we will tell you what is available.",
     pendingNote:
       "Opening hours and facilities are shown on the preview only and are being confirmed.",
   },
@@ -84,7 +83,9 @@ export const en = {
     body1:
       "Jumbo Palace Hotel is on Adamu Street in New Town, Limbe, in Cameroon's South West Region. It is a place to stay for visitors to Limbe and for people passing through the South West.",
     body2:
-      "The hotel has rooms, a restaurant and a snack bar, with parking on the grounds. The front desk can help with check-in, luggage and questions about the town.",
+      "Our team can help with luggage and with any questions about the town.",
+    bodyFacilities:
+      "The hotel has rooms, a restaurant and a snack bar, with parking on the grounds.",
     contactHeading: "Talk to us",
     contactBody:
       "The quickest way to reach us is by phone or WhatsApp. We answer questions about rooms, directions and group stays.",
@@ -201,7 +202,7 @@ export const fr: typeof en = {
     kicker: "Limbe, Cameroun",
     title: "Jumbo Palace Hotel",
     subtitle:
-      "Des chambres confortables au centre de Limbe, au Cameroun. Réservez par téléphone, sur WhatsApp ou via une demande depuis ce site.",
+      "Séjournez à Limbe, au Cameroun. Réservez par téléphone, sur WhatsApp ou via une demande depuis ce site.",
     primaryCta: "Réserver une chambre",
     secondaryCta: "Écrire à la réception",
     roomsHeading: "Chambres",
@@ -219,10 +220,8 @@ export const fr: typeof en = {
   rooms: {
     title: "Chambres",
     intro:
-      "Deux types de chambres simples, toutes avec salle de bain privée avec eau chaude et froide. Les prix sont affichés pour l'aperçu et sont en cours de confirmation avec l'hôtel.",
+      "Deux types de chambres. Envoyez une demande et nous confirmerons la disponibilité et le tarif.",
     perNight: "par nuit",
-    from: "à partir de",
-    sleeps: "Capacité",
     included: "Dans la chambre",
     requestRoom: "Demander cette chambre",
     pendingNote:
@@ -231,6 +230,8 @@ export const fr: typeof en = {
   services: {
     title: "Équipements",
     intro: "Ce qui est disponible pendant votre séjour.",
+    publicNote:
+      "Nous confirmons la liste de nos équipements avec l'hôtel. Appelez-nous ou écrivez-nous et nous vous dirons ce qui est disponible.",
     pendingNote:
       "Les horaires et les équipements sont affichés uniquement pour l'aperçu et sont en cours de confirmation.",
   },
@@ -251,7 +252,9 @@ export const fr: typeof en = {
     body1:
       "Jumbo Palace Hotel se trouve à Adamu Street, New Town, Limbe, dans la région du Sud-Ouest du Cameroun. C'est un lieu de séjour pour les visiteurs de Limbe et pour ceux qui traversent le Sud-Ouest.",
     body2:
-      "L'hôtel dispose de chambres, d'un restaurant et d'un snack-bar, avec un parking dans l'enceinte. La réception vous aide pour l'enregistrement, les bagages et vos questions sur la ville.",
+      "Notre équipe peut vous aider avec les bagages et répondre à vos questions sur la ville.",
+    bodyFacilities:
+      "L'hôtel dispose de chambres, d'un restaurant et d'un snack-bar, avec un parking dans l'enceinte.",
     contactHeading: "Nous joindre",
     contactBody:
       "Le plus simple est de nous appeler ou de nous écrire sur WhatsApp. Nous répondons aux questions sur les chambres, l'itinéraire et les séjours en groupe.",

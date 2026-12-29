@@ -26,15 +26,17 @@ export function Rooms() {
                 </div>
                 <div className="room-row__body">
                   <h2>{pick(room.name)}</h2>
-                  <div className="meta-row">
-                    <span className="pill">{pick(room.capacity)}</span>
-                    {PREVIEW_SHOW_UNCONFIRMED && (
-                      <span className="price">
-                        {formatXAF(room.price)} <small>{t.rooms.perNight}</small>
-                      </span>
-                    )}
-                  </div>
-                  <p style={{ color: "var(--ink-soft)" }}>{pick(room.description)}</p>
+                  {PREVIEW_SHOW_UNCONFIRMED && (
+                    <>
+                      <div className="meta-row">
+                        <span className="pill">{pick(room.capacity)}</span>
+                        <span className="price">
+                          {formatXAF(room.price)} <small>{t.rooms.perNight}</small>
+                        </span>
+                      </div>
+                      <p style={{ color: "var(--ink-soft)" }}>{pick(room.description)}</p>
+                    </>
+                  )}
 
                   {PREVIEW_SHOW_UNCONFIRMED && (
                     <>

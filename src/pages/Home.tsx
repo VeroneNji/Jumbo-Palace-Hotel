@@ -11,7 +11,9 @@ export function Home() {
   const { t, pick } = useLanguage();
   const { openBookingModal } = useBooking();
   const photos = galleryData.slice(0, 6);
-  const frontDesk = servicesData.find((service) => service.id === "front-desk");
+  // Facilities are unconfirmed, so they are only listed while the preview flag is on.
+  const facilities = PREVIEW_SHOW_UNCONFIRMED ? servicesData : [];
+  const frontDesk = facilities.find((service) => service.id === "front-desk");
 
   return (
     <>
@@ -54,15 +56,17 @@ export function Home() {
                 </div>
                 <div className="card__body">
                   <h3 className="card__title">{pick(room.name)}</h3>
-                  <div className="meta-row">
-                    <span className="pill">{pick(room.capacity)}</span>
-                    {PREVIEW_SHOW_UNCONFIRMED && (
-                      <span className="price">
-                        {formatXAF(room.price)} <small>{t.rooms.perNight}</small>
-                      </span>
-                    )}
-                  </div>
-                  <p style={{ color: "var(--ink-soft)" }}>{pick(room.description)}</p>
+                  {PREVIEW_SHOW_UNCONFIRMED && (
+                    <>
+                      <div className="meta-row">
+                        <span className="pill">{pick(room.capacity)}</span>
+                        <span className="price">
+                          {formatXAF(room.price)} <small>{t.rooms.perNight}</small>
+                        </span>
+                      </div>
+                      <p style={{ color: "var(--ink-soft)" }}>{pick(room.description)}</p>
+                    </>
+                  )}
                   <div className="actions-row">
                     <button type="button" className="btn btn--primary" onClick={() => openBookingModal(room.id)}>
                       {t.rooms.requestRoom}
@@ -78,20 +82,22 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section section--tint">
-        <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">{t.nav.services}</p>
-            <h2>{t.home.facilitiesHeading}</h2>
-            <p className="lede">{t.home.facilitiesIntro}</p>
+      {facilities.length > 0 && (
+        <section className="section section--tint">
+          <div className="container">
+            <div className="section-head">
+              <p className="eyebrow">{t.nav.services}</p>
+              <h2>{t.home.facilitiesHeading}</h2>
+              <p className="lede">{t.home.facilitiesIntro}</p>
+            </div>
+            <div className="grid grid--3">
+              {facilities.map((service) => (
+                <ServiceCard key={service.id} service={service} />
+              ))}
+            </div>
           </div>
-          <div className="grid grid--3">
-            {servicesData.map((service) => (
-              <ServiceCard key={service.id} service={service} />
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="section">
         <div className="container">

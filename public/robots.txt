@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jumbopalace.netlify.app/sitemap.xml
+Sitemap: https://jumbo-palace-hotel.netlify.app/sitemap.xml

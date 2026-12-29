@@ -3,12 +3,9 @@
 // Change SITE_URL to the custom domain when one is added.
 // ---------------------------------------------------------------------------
 
-export const SITE_URL = "https://jumbopalace.netlify.app";
+export const SITE_URL = "https://jumbo-palace-hotel.netlify.app";
 export const SITE_NAME = "Jumbo Palace Hotel";
 export const DEFAULT_LOCALE = "en" as const;
-
-export const SITE_DESCRIPTION =
-  "Jumbo Palace Hotel on Adamu Street, New Town, Limbe, Cameroon. Comfortable rooms, a restaurant and a snack bar. Book by phone or WhatsApp.";
 
 // A real photo of the hotel, used for link previews.
 export const OG_IMAGE = "/images/IMG-20240822-WA0067.webp";

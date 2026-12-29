@@ -139,7 +139,7 @@ export const galleryData: GalleryItem[] = [
   {
     url: "/images/IMG-20240822-WA0061-1.webp",
     category: "exterior",
-    caption: { en: "Frontage and parking", fr: "Façade et parking" },
+    caption: { en: "The hotel frontage", fr: "La façade de l'hôtel" },
   },
   {
     url: "/images/IMG-20240822-WA0056-7.webp",
@@ -149,7 +149,7 @@ export const galleryData: GalleryItem[] = [
   {
     url: "/images/IMG-20240822-WA0057-7.webp",
     category: "rooms",
-    caption: { en: "Wardrobe and fan", fr: "Armoire et ventilateur" },
+    caption: { en: "Wardrobe", fr: "Armoire" },
   },
   {
     url: "/images/IMG-20240822-WA0058-7.webp",
