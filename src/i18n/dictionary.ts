@@ -234,7 +234,7 @@ export const en = {
     body2:
       "When you send a message or a booking request, the site opens WhatsApp on your device with the details filled in. Nothing is sent anywhere until you press Send inside WhatsApp. WhatsApp then handles the message under its own privacy terms.",
     body3:
-      "We do not use advertising or tracking cookies. If that changes, this notice will be updated.",
+      "We do not use advertising or tracking cookies. The map on this site is provided by Google Maps, so Google may set its own cookies when the map loads. If this changes, this notice will be updated.",
     contactHeading: "Questions about your data",
     contactBody: "Contact the front desk and we will help.",
   },
@@ -474,7 +474,7 @@ export const fr: typeof en = {
     body2:
       "Lorsque vous envoyez un message ou une demande de réservation, le site ouvre WhatsApp sur votre appareil avec les informations remplies. Rien n'est envoyé avant que vous n'appuyiez sur Envoyer dans WhatsApp. WhatsApp gère ensuite le message selon ses propres conditions.",
     body3:
-      "Nous n'utilisons pas de cookies publicitaires ni de suivi. Si cela change, cette notice sera mise à jour.",
+      "Nous n'utilisons pas de cookies publicitaires ni de suivi. La carte de ce site est fournie par Google Maps ; Google peut donc déposer ses propres cookies lors du chargement de la carte. Si cela change, cette notice sera mise à jour.",
     contactHeading: "Questions sur vos données",
     contactBody: "Contactez la réception et nous vous aiderons.",
   },

@@ -3,7 +3,7 @@ import { useLanguage } from "../i18n/LanguageContext";
 import { PageHead } from "../components/PageHead";
 import { ContactForm } from "../components/ContactForm";
 import { ContactDetails } from "../components/ContactDetails";
-import { CONTACT, MAPS_URL } from "../config/site";
+import { CONTACT, MAPS_URL, MAP_EMBED_URL } from "../config/site";
 
 export function Contact() {
   const { t } = useLanguage();
@@ -61,6 +61,18 @@ export function Contact() {
             <a className="btn btn--outline" href={CONTACT.phonePrimaryHref}>
               {CONTACT.phonePrimary}
             </a>
+          </div>
+
+          <div className="map-embed" style={{ marginTop: "2.5rem" }}>
+            <iframe
+              title="Map to Jumbo Palace Hotel, Limbe"
+              src={MAP_EMBED_URL}
+              width="100%"
+              height="360"
+              style={{ border: 0 }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
       </section>

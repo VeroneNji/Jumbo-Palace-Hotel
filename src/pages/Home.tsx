@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { MapPin, Phone } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
 import { useBooking } from "../context/BookingContext";
-import { CONTACT, MAPS_URL } from "../config/site";
+import { CONTACT, MAPS_URL, MAP_EMBED_URL } from "../config/site";
 import { hotel, roomsData, servicesData, galleryData, stats } from "../config/hotel";
 import { ServiceCard } from "../components/ServiceCard";
 import { formatXAF } from "../lib/forms";
@@ -206,6 +206,17 @@ export function Home() {
               )}
             </div>
           </div>
+        </div>
+        <div className="map-embed" style={{ marginTop: "2.5rem" }}>
+          <iframe
+            title="Map to Jumbo Palace Hotel, Limbe"
+            src={MAP_EMBED_URL}
+            width="100%"
+            height="360"
+            style={{ border: 0 }}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
       </section>
 
