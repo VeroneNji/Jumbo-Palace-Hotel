@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { MapPin } from "lucide-react";
+import { Facebook, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
 import { CONTACT, MAPS_URL } from "../config/site";
 import { hotel, servicesData } from "../config/hotel";
@@ -22,27 +22,57 @@ export function Footer() {
 
   return (
     <footer className="site-foot">
+      <span className="site-foot__watermark" aria-hidden="true">
+        {hotel.name}
+      </span>
+
       <div className="container site-foot__grid">
         <div>
           <span className="site-foot__brand">
             <span className="site-foot__mark" aria-hidden="true">
               JP
             </span>
-            <strong>{hotel.name}</strong>
+            <span>
+              <span className="site-foot__title">{hotel.name}</span>
+              <span className="site-foot__tagline">{pick(hotel.tagline)}</span>
+            </span>
           </span>
-          <p style={{ marginBottom: "0.35rem", color: "#e9d3ab", fontWeight: 600 }}>
-            {pick(hotel.tagline)}
-          </p>
-          <p style={{ maxWidth: "26rem" }}>{hotel.addressFull}</p>
+          <p className="site-foot__desc">{hotel.addressFull}</p>
           <a
             href={MAPS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
+            style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", marginTop: "0.75rem" }}
           >
             <MapPin size={16} aria-hidden="true" />
             {t.cta.directions}
           </a>
+          <div className="site-foot__socials">
+            <a
+              className="site-foot__social"
+              href={CONTACT.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+            >
+              <Facebook size={18} aria-hidden="true" />
+            </a>
+            <a
+              className="site-foot__social"
+              href={CONTACT.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.cta.whatsapp}
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+            </a>
+            <a className="site-foot__social" href={CONTACT.emailHref} aria-label={CONTACT.email}>
+              <Mail size={18} aria-hidden="true" />
+            </a>
+            <a className="site-foot__social" href={CONTACT.phonePrimaryHref} aria-label={CONTACT.phonePrimary}>
+              <Phone size={18} aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <div>
@@ -73,18 +103,16 @@ export function Footer() {
             <li>
               <a href={CONTACT.emailHref}>{CONTACT.email}</a>
             </li>
-            <li>
-              <a href={CONTACT.facebookUrl} target="_blank" rel="noopener noreferrer">
-                Facebook
-              </a>
-            </li>
           </ul>
+        </div>
 
-          <h3 style={{ marginTop: "1.1rem" }}>{t.footer.hoursHeading}</h3>
-          <ul>
+        <div>
+          <h3>{t.footer.hoursHeading}</h3>
+          <ul className="site-foot__hours">
             {hours.map((service) => (
               <li key={service.id}>
-                {pick(service.title)}: {pick(service.hours!)}
+                <span>{pick(service.title)}</span>
+                <span className="spec-val">{pick(service.hours!)}</span>
               </li>
             ))}
           </ul>

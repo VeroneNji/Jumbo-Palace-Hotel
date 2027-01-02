@@ -27,10 +27,14 @@ export const CONTACT = {
   emailHref: "mailto:jumbopalacedesenate@gmail.com",
 } as const;
 
-// Location search link used by "Get directions".
-export const MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=" +
-  encodeURIComponent("Jumbo Palace Hotel, Adamu Street, New Town, Limbe, Cameroon");
+// The hotel's exact position on Google Maps.
+export const MAP_COORDS = "4.008895,9.2168028";
+
+// Embedded map, shown on the home and contact pages.
+export const MAP_EMBED_URL = `https://www.google.com/maps?q=${MAP_COORDS}&z=17&output=embed`;
+
+// "Get directions" link, pointing at the hotel's coordinates.
+export const MAPS_URL = `https://www.google.com/maps/dir/?api=1&destination=${MAP_COORDS}`;
 
 // The hotel's public Google listing. Shown instead of on-site reviews.
 export const GOOGLE_REVIEWS_URL =
